@@ -15,6 +15,7 @@ console.log('');
 console.log('Environment Variables:');
 console.log('- NODE_ENV:', process.env.NODE_ENV || 'NOT SET');
 console.log('- PORT:', process.env.PORT || 'NOT SET');
+console.log('- HOSTNAME (before override):', process.env.HOSTNAME || 'NOT SET');
 console.log('- NEXT_PUBLIC_APP_NAME:', process.env.NEXT_PUBLIC_APP_NAME || 'NOT SET');
 console.log('- NEXT_PUBLIC_APP_VERSION:', process.env.NEXT_PUBLIC_APP_VERSION || 'NOT SET');
 console.log('- RAILWAY_ENVIRONMENT:', process.env.RAILWAY_ENVIRONMENT || 'NOT SET');
@@ -58,6 +59,20 @@ if (!fs.existsSync(serverPath)) {
 console.log('✓ Standalone server found');
 console.log('');
 
+// Force Next.js to listen on all interfaces (0.0.0.0)
+// This is CRITICAL for Railway's health check to work
+// Railway may set HOSTNAME to the container hostname, but we need 0.0.0.0
+const originalHostname = process.env.HOSTNAME;
+process.env.HOSTNAME = '0.0.0.0';
+
+if (originalHostname && originalHostname !== '0.0.0.0') {
+  console.log('⚠ HOSTNAME was set to:', originalHostname);
+  console.log('✓ Overriding HOSTNAME to 0.0.0.0 for Railway health check compatibility');
+} else {
+  console.log('✓ HOSTNAME set to 0.0.0.0 (all network interfaces)');
+}
+console.log('');
+
 // Set up global error handlers
 process.on('uncaughtException', (error) => {
   console.error('');
@@ -79,6 +94,7 @@ process.on('unhandledRejection', (reason, promise) => {
 
 // Start the Next.js server
 console.log('Starting Next.js standalone server...');
+console.log('Server will listen on: 0.0.0.0:' + (process.env.PORT || '3000'));
 console.log('');
 
 try {

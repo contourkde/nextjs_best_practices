@@ -692,9 +692,26 @@ curl https://your-app.railway.app/api/health
 **Railway Health Check Requirements**:
 
 - Endpoint must return HTTP 200 status code
-- Response must be received within timeout period (default: 300s, yours: 100s)
+- Response must be received within timeout period (default: 300s)
 - App must listen on the PORT environment variable
+- **App must bind to 0.0.0.0 (all network interfaces)**, not just localhost or container hostname
 - Health check requests come from `healthcheck.railway.app` hostname
+
+**Network Binding Issue**:
+
+If the app starts successfully but health checks fail with "service unavailable", the issue is usually
+that Next.js is not listening on the correct network interface.
+
+The startup wrapper (`scripts/start-with-logging.js`) automatically forces `HOSTNAME=0.0.0.0` to ensure
+the server is accessible to Railway's health check system. If you see this in the logs:
+
+```bash
+⚠ HOSTNAME was set to: 4f88fa4fa32c
+✓ Overriding HOSTNAME to 0.0.0.0 for Railway health check compatibility
+```
+
+This means Railway was setting HOSTNAME to the container hostname, which would make the health check fail.
+The wrapper fixes this automatically.
 
 **Related Railway Documentation**:
 
