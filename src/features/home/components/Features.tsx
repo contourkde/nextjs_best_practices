@@ -9,7 +9,8 @@ interface Feature {
 const features: Feature[] = [
   {
     title: 'Railway Optimized',
-    description: 'Pre-configured for seamless deployment on Railway with health checks and monitoring',
+    description:
+      'Pre-configured for seamless deployment on Railway with health checks and monitoring',
     icon: '🚂',
   },
   {
@@ -58,4 +59,3 @@ export function Features() {
     </div>
   );
 }
-

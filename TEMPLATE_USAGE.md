@@ -5,6 +5,7 @@ This is a **Railway Marketplace Template** designed to be used as a starting poi
 ## 🎯 Template Purpose
 
 This template provides a production-ready Next.js application with:
+
 - ✅ **Railway optimization** - Pre-configured for seamless Railway deployment
 - ✅ **Screaming Architecture** - Feature-based structure that communicates business intent
 - ✅ **TypeScript** - Full type safety throughout the application
@@ -71,6 +72,7 @@ After deploying or cloning this template, customize it for your project:
 ### 2. Customize Branding
 
 - [ ] **Update app metadata** in `src/app/layout.tsx`:
+
   ```typescript
   export const metadata: Metadata = {
     title: 'Your App Name',
@@ -103,11 +105,13 @@ After deploying or cloning this template, customize it for your project:
 ### 4. Add Your Features
 
 - [ ] **Create your first feature**:
+
   ```bash
   mkdir -p src/features/my-feature/{components,__tests__}
   ```
 
 - [ ] **Implement your service**:
+
   ```typescript
   // src/features/my-feature/my-feature.service.ts
   export class MyFeatureService {
@@ -118,6 +122,7 @@ After deploying or cloning this template, customize it for your project:
   ```
 
 - [ ] **Create API routes**:
+
   ```bash
   mkdir -p src/app/api/my-feature
   touch src/app/api/my-feature/route.ts
@@ -194,6 +199,7 @@ If you find improvements that would benefit the template:
 4. **Submit a pull request**
 
 Please ensure:
+
 - No personal information is included
 - Changes are generic and useful for all users
 - Documentation is updated
@@ -209,6 +215,7 @@ Please ensure:
 ## ✨ What's Included
 
 ### Core Features
+
 - ✅ Next.js 14 with App Router
 - ✅ TypeScript 5.5 with strict mode
 - ✅ Tailwind CSS 3.4
@@ -217,6 +224,7 @@ Please ensure:
 - ✅ System info endpoint (`/api/system`)
 
 ### Development Tools
+
 - ✅ ESLint for code linting
 - ✅ Prettier for code formatting
 - ✅ Husky for git hooks
@@ -224,12 +232,14 @@ Please ensure:
 - ✅ VS Code configuration
 
 ### Testing
+
 - ✅ Jest testing framework
 - ✅ React Testing Library
 - ✅ Example tests for services and config
 - ✅ Coverage reporting
 
 ### CI/CD
+
 - ✅ GitHub Actions workflow
 - ✅ Automated testing on push/PR
 - ✅ Build verification
@@ -237,6 +247,7 @@ Please ensure:
 - ✅ Linting
 
 ### Railway Integration
+
 - ✅ `railway.json` configuration
 - ✅ Railpack builder (automatic)
 - ✅ Health check configuration
@@ -256,17 +267,20 @@ Please ensure:
 This template is MIT licensed. You can use it for any purpose, commercial or non-commercial.
 
 When using this template, you are free to:
+
 - ✅ Use it for commercial projects
 - ✅ Modify it as needed
 - ✅ Distribute your modified version
 - ✅ Use it privately
 
 You are not required to:
+
 - ❌ Include the original license in your project
 - ❌ Credit the template authors
 - ❌ Share your modifications
 
 However, we appreciate:
+
 - ⭐ Stars on the template repository
 - 🐛 Bug reports and feature requests
 - 🤝 Contributions back to the template
@@ -276,4 +290,3 @@ However, we appreciate:
 **Happy coding!** 🚀
 
 If you build something awesome with this template, we'd love to hear about it!
-

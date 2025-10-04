@@ -91,19 +91,19 @@ src/
 
 ```typescript
 // Components
-export function UserProfile() { }
+export function UserProfile() {}
 
 // Services
-export class AuthService { }
+export class AuthService {}
 
 // Functions
-export function validateEmail(email: string) { }
+export function validateEmail(email: string) {}
 
 // Constants
 export const MAX_RETRY_ATTEMPTS = 3;
 
 // Types
-export interface UserData { }
+export interface UserData {}
 ```
 
 ### Code Style
@@ -134,6 +134,7 @@ footer (optional)
 ```
 
 **Types:**
+
 - `feat`: New feature
 - `fix`: Bug fix
 - `docs`: Documentation changes
@@ -229,18 +230,22 @@ npm run test:coverage
 
 ```markdown
 ## Description
+
 Brief description of changes
 
 ## Type of Change
+
 - [ ] Bug fix
 - [ ] New feature
 - [ ] Breaking change
 - [ ] Documentation update
 
 ## Testing
+
 How has this been tested?
 
 ## Checklist
+
 - [ ] Code follows style guidelines
 - [ ] Self-review completed
 - [ ] Comments added for complex code
@@ -263,6 +268,7 @@ How has this been tested?
 ### Adding a New Feature
 
 1. **Create feature directory**:
+
    ```
    src/features/my-feature/
    ├── my-feature.service.ts
@@ -272,6 +278,7 @@ How has this been tested?
    ```
 
 2. **Implement service**:
+
    ```typescript
    export class MyFeatureService {
      static async doSomething(): Promise<Result> {
@@ -281,6 +288,7 @@ How has this been tested?
    ```
 
 3. **Add API route**:
+
    ```typescript
    // src/app/api/my-feature/route.ts
    import { MyFeatureService } from '@/features/my-feature/my-feature.service';
@@ -292,6 +300,7 @@ How has this been tested?
    ```
 
 4. **Write tests**:
+
    ```typescript
    describe('MyFeatureService', () => {
      it('should do something', async () => {
@@ -316,7 +325,7 @@ How has this been tested?
 ```typescript
 /**
  * Validates user email address
- * 
+ *
  * @param email - Email address to validate
  * @returns True if email is valid
  * @throws {ValidationError} If email format is invalid
@@ -344,9 +353,9 @@ export function validateEmail(email: string): boolean {
 ## Recognition
 
 Contributors will be:
+
 - Listed in CONTRIBUTORS.md
 - Mentioned in release notes
 - Credited in documentation
 
 Thank you for contributing! 🎉
-

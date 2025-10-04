@@ -44,4 +44,3 @@ Add any other context, screenshots, or examples about the feature request here.
 - [ ] I have searched existing issues to ensure this feature hasn't been requested
 - [ ] This feature aligns with the template's goals
 - [ ] I am willing to help implement this feature
-

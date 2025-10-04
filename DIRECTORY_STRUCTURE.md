@@ -99,24 +99,24 @@ nextjs-railway-template/
 
 ### Root Level
 
-| Directory/File | Purpose |
-|----------------|---------|
-| `.augment/` | Augment AI configuration and guidelines |
-| `.github/` | GitHub-specific configuration (workflows, templates) |
-| `.husky/` | Git hooks for code quality |
-| `.vscode/` | VS Code editor configuration |
-| `docs/` | Comprehensive project documentation |
-| `public/` | Static assets served directly |
-| `src/` | All source code |
+| Directory/File | Purpose                                              |
+| -------------- | ---------------------------------------------------- |
+| `.augment/`    | Augment AI configuration and guidelines              |
+| `.github/`     | GitHub-specific configuration (workflows, templates) |
+| `.husky/`      | Git hooks for code quality                           |
+| `.vscode/`     | VS Code editor configuration                         |
+| `docs/`        | Comprehensive project documentation                  |
+| `public/`      | Static assets served directly                        |
+| `src/`         | All source code                                      |
 
 ### Source Code (`src/`)
 
-| Directory | Purpose | Example |
-|-----------|---------|---------|
-| `app/` | Next.js App Router (routes, layouts) | `app/page.tsx`, `app/api/health/route.ts` |
-| `core/` | Shared business logic and types | `core/config/`, `core/types/` |
-| `features/` | Business features (Screaming Architecture) | `features/health/`, `features/home/` |
-| `infrastructure/` | External system integrations | `infrastructure/railway/` |
+| Directory         | Purpose                                    | Example                                   |
+| ----------------- | ------------------------------------------ | ----------------------------------------- |
+| `app/`            | Next.js App Router (routes, layouts)       | `app/page.tsx`, `app/api/health/route.ts` |
+| `core/`           | Shared business logic and types            | `core/config/`, `core/types/`             |
+| `features/`       | Business features (Screaming Architecture) | `features/health/`, `features/home/`      |
+| `infrastructure/` | External system integrations               | `infrastructure/railway/`                 |
 
 ### Feature Structure
 
@@ -207,19 +207,19 @@ touch src/features/my-feature/components/__tests__/MyComponent.test.tsx
 
 ## Documentation Files
 
-| File | Purpose |
-|------|---------|
-| `README.md` | Main documentation, quick start |
-| `SETUP.md` | Detailed setup instructions |
-| `QUICK_REFERENCE.md` | Quick reference for common tasks |
-| `PROJECT_SUMMARY.md` | Comprehensive project overview |
-| `IMPLEMENTATION_SUMMARY.md` | Implementation details |
-| `DIRECTORY_STRUCTURE.md` | This file |
-| `CHANGELOG.md` | Version history |
-| `docs/ARCHITECTURE.md` | Architecture patterns |
-| `docs/CONTRIBUTING.md` | Contribution guidelines |
-| `docs/DEPLOYMENT.md` | Deployment instructions |
-| `docs/RAILWAY.md` | Railway best practices |
+| File                        | Purpose                          |
+| --------------------------- | -------------------------------- |
+| `README.md`                 | Main documentation, quick start  |
+| `SETUP.md`                  | Detailed setup instructions      |
+| `QUICK_REFERENCE.md`        | Quick reference for common tasks |
+| `PROJECT_SUMMARY.md`        | Comprehensive project overview   |
+| `IMPLEMENTATION_SUMMARY.md` | Implementation details           |
+| `DIRECTORY_STRUCTURE.md`    | This file                        |
+| `CHANGELOG.md`              | Version history                  |
+| `docs/ARCHITECTURE.md`      | Architecture patterns            |
+| `docs/CONTRIBUTING.md`      | Contribution guidelines          |
+| `docs/DEPLOYMENT.md`        | Deployment instructions          |
+| `docs/RAILWAY.md`           | Railway best practices           |
 
 ## Hidden Files/Directories
 
@@ -285,4 +285,3 @@ These are generated and excluded from Git:
 ---
 
 **Tip**: Use your IDE's file explorer or `tree` command to visualize this structure!
-

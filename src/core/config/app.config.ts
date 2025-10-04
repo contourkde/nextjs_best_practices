@@ -64,4 +64,3 @@ export function getAppConfig(): AppConfig {
   }
   return cachedConfig;
 }
-

@@ -78,6 +78,7 @@ nextjs-railway-template/
 ### 1. Screaming Architecture
 
 The project structure clearly communicates business intent:
+
 - **Features**: Business capabilities (health, home)
 - **Core**: Shared business logic and types
 - **Infrastructure**: External system integrations
@@ -289,6 +290,7 @@ npm start
 ### Workspace Rules (`.augment/workspace-rules.md`)
 
 Guidelines for AI assistants:
+
 - Project structure and organization
 - TypeScript best practices
 - Testing requirements
@@ -298,6 +300,7 @@ Guidelines for AI assistants:
 ### Project Guidelines (`.augment/project-guidelines.md`)
 
 Detailed development patterns:
+
 - Architecture patterns
 - Code examples
 - Error handling
@@ -354,4 +357,3 @@ MIT License - see LICENSE file for details
 **Version**: 1.0.0  
 **Last Updated**: 2024-01-01  
 **Maintained By**: Next.js Railway Template Contributors
-

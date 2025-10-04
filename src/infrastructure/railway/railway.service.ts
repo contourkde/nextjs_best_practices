@@ -27,7 +27,7 @@ export function getRailwayEnvironment(): RailwayEnvironment {
  */
 export function getRailwayMetadata() {
   const env = getRailwayEnvironment();
-  
+
   if (!env.isRailway) {
     return null;
   }
@@ -39,4 +39,3 @@ export function getRailwayMetadata() {
     serviceId: env.serviceId,
   };
 }
-

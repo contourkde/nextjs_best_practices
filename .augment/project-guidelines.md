@@ -51,10 +51,10 @@ export class FeatureService {
   static async performAction(input: InputType): Promise<OutputType> {
     // Validate input
     const validated = validateInput(input);
-    
+
     // Perform business logic
     const result = await processData(validated);
-    
+
     // Return typed result
     return result;
   }
@@ -164,9 +164,7 @@ function handleResult(result: unknown) {
 ### Discriminated Unions
 
 ```typescript
-type ApiResult<T> =
-  | { success: true; data: T }
-  | { success: false; error: ApiError };
+type ApiResult<T> = { success: true; data: T } | { success: false; error: ApiError };
 
 function handleResult<T>(result: ApiResult<T>) {
   if (result.success) {
@@ -210,7 +208,7 @@ export class ValidationError extends ApplicationError {
 export async function GET(request: Request) {
   try {
     const result = await FeatureService.performAction();
-    
+
     return NextResponse.json({
       success: true,
       data: result,
@@ -218,7 +216,7 @@ export async function GET(request: Request) {
     });
   } catch (error) {
     console.error('Feature action failed:', error);
-    
+
     if (error instanceof ValidationError) {
       return NextResponse.json(
         {
@@ -233,7 +231,7 @@ export async function GET(request: Request) {
         { status: error.statusCode }
       );
     }
-    
+
     return NextResponse.json(
       {
         success: false,
@@ -275,9 +273,7 @@ describe('FeatureService', () => {
       const invalidInput = { value: '' };
 
       // Act & Assert
-      await expect(
-        FeatureService.performAction(invalidInput)
-      ).rejects.toThrow(ValidationError);
+      await expect(FeatureService.performAction(invalidInput)).rejects.toThrow(ValidationError);
     });
   });
 });
@@ -295,7 +291,7 @@ describe('Feature API', () => {
     });
 
     expect(response.status).toBe(200);
-    
+
     const data = await response.json();
     expect(data.success).toBe(true);
     expect(data.data).toBeDefined();
@@ -371,7 +367,7 @@ export function useApi<T>({ url, initialData }: UseApiOptions<T>) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
         const result = await response.json();
-        
+
         if (!cancelled) {
           setData(result.data);
         }
@@ -428,14 +424,14 @@ const CACHE_TTL = 60000; // 1 minute
 
 async function getCachedQuery(key: string, query: () => Promise<any>) {
   const cached = cache.get(key);
-  
+
   if (cached && Date.now() - cached.timestamp < CACHE_TTL) {
     return cached.data;
   }
-  
+
   const data = await query();
   cache.set(key, { data, timestamp: Date.now() });
-  
+
   return data;
 }
 ```
@@ -463,18 +459,13 @@ export function validateUserInput(input: unknown) {
 ```typescript
 // Good: Parameterized queries
 async function getUser(userId: string) {
-  const result = await pool.query(
-    'SELECT * FROM users WHERE id = $1',
-    [userId]
-  );
+  const result = await pool.query('SELECT * FROM users WHERE id = $1', [userId]);
   return result.rows[0];
 }
 
 // Bad: String concatenation
 async function getUserBad(userId: string) {
-  const result = await pool.query(
-    `SELECT * FROM users WHERE id = '${userId}'`
-  );
+  const result = await pool.query(`SELECT * FROM users WHERE id = '${userId}'`);
   return result.rows[0];
 }
 ```
@@ -502,11 +493,7 @@ interface LogEntry {
   metadata?: Record<string, unknown>;
 }
 
-export function log(
-  level: LogEntry['level'],
-  message: string,
-  metadata?: Record<string, unknown>
-) {
+export function log(level: LogEntry['level'], message: string, metadata?: Record<string, unknown>) {
   const entry: LogEntry = {
     level,
     message,
@@ -572,4 +559,3 @@ export function log(
 - [Railway Documentation](https://docs.railway.app)
 - [Clean Code Principles](https://www.amazon.com/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882)
 - [Screaming Architecture](https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html)
-

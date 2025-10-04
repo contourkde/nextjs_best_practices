@@ -29,6 +29,7 @@ src/
 ### 3. Dependency Rule
 
 Dependencies flow inward:
+
 - Infrastructure → Core
 - Features → Core
 - App → Features → Core
@@ -55,6 +56,7 @@ features/
 ```
 
 **Guidelines:**
+
 - Each feature should be independently deployable (in theory)
 - Features communicate through well-defined interfaces
 - Avoid direct dependencies between features
@@ -74,6 +76,7 @@ core/
 ```
 
 **Guidelines:**
+
 - No framework dependencies
 - Pure business logic
 - Highly testable
@@ -92,6 +95,7 @@ infrastructure/
 ```
 
 **Guidelines:**
+
 - Implement adapter pattern
 - Hide implementation details
 - Easy to swap implementations
@@ -112,6 +116,7 @@ app/
 ```
 
 **Guidelines:**
+
 - Thin layer - delegates to features
 - Handles HTTP concerns only
 - No business logic
@@ -332,4 +337,3 @@ console.log({
 - [Screaming Architecture](https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html)
 - [Next.js Documentation](https://nextjs.org/docs)
 - [Railway Documentation](https://docs.railway.app/)
-

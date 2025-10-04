@@ -5,6 +5,7 @@ This document outlines Railway-specific best practices and optimizations for thi
 ## Railway Platform Overview
 
 Railway is a modern deployment platform that provides:
+
 - Automatic deployments from Git
 - Built-in databases and services
 - Zero-config deployments
@@ -181,8 +182,8 @@ export default pool;
 ```typescript
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  max: 20,                    // Maximum connections
-  idleTimeoutMillis: 30000,   // Close idle connections
+  max: 20, // Maximum connections
+  idleTimeoutMillis: 30000, // Close idle connections
   connectionTimeoutMillis: 2000,
 });
 ```
@@ -233,7 +234,7 @@ export function log(level: string, message: string, metadata?: object) {
     service: process.env.RAILWAY_SERVICE_ID,
     ...metadata,
   };
-  
+
   console.log(JSON.stringify(logEntry));
 }
 ```
@@ -254,6 +255,7 @@ railway logs --service web
 ### Metrics
 
 Railway provides built-in metrics:
+
 - CPU usage
 - Memory usage
 - Network traffic
@@ -278,11 +280,13 @@ Access in Railway dashboard under "Metrics" tab.
 ### Caching Strategy
 
 Railway caches:
+
 - Node modules
 - Build artifacts
 - Nixpacks layers
 
 Optimize by:
+
 - Using `npm ci` instead of `npm install`
 - Minimizing dependencies
 - Using Next.js caching features
@@ -290,6 +294,7 @@ Optimize by:
 ### Resource Limits
 
 Configure in Railway dashboard:
+
 - Memory: 512MB - 32GB
 - CPU: Shared - Dedicated
 - Disk: Ephemeral (use databases for persistence)
@@ -382,6 +387,7 @@ railway variables set SECRET_KEY=value
 ### Continuous Deployment
 
 Railway auto-deploys on:
+
 - Push to main branch
 - Pull request merges
 - Manual triggers
@@ -448,6 +454,7 @@ railway rollback
 ### Kickback Program
 
 Railway offers 50% kickback for published templates:
+
 - Earn credits or cash
 - Track usage in dashboard
 - Promote your template
@@ -457,6 +464,7 @@ Railway offers 50% kickback for published templates:
 ### Common Issues
 
 **Build Failures**
+
 ```bash
 # Check build logs
 railway logs --deployment
@@ -468,6 +476,7 @@ railway logs --deployment
 ```
 
 **Health Check Failures**
+
 ```bash
 # Test locally
 curl http://localhost:3000/api/health
@@ -477,6 +486,7 @@ curl http://localhost:3000/api/health
 ```
 
 **Database Connection Issues**
+
 ```bash
 # Verify DATABASE_URL is set
 railway variables
@@ -512,10 +522,10 @@ cron.schedule('0 0 * * *', async () => {
 // src/app/api/webhooks/railway/route.ts
 export async function POST(request: Request) {
   const payload = await request.json();
-  
+
   // Handle Railway webhook
   // (deployment events, etc.)
-  
+
   return NextResponse.json({ received: true });
 }
 ```
@@ -542,10 +552,10 @@ Project
 ---
 
 **Pro Tips:**
+
 - Use Railway CLI for faster development
 - Enable preview deployments for PRs
 - Monitor metrics regularly
 - Keep dependencies updated
 - Document environment variables
 - Test health checks thoroughly
-

@@ -14,6 +14,7 @@ npm install
 ```
 
 This will:
+
 1. Install all dependencies
 2. Generate `package-lock.json`
 3. Set up the project for Railway deployment
@@ -70,6 +71,7 @@ railway login --browserless
 ```
 
 This is especially important for:
+
 - Headless environments
 - CI/CD pipelines
 - Remote servers
@@ -234,4 +236,3 @@ After installation:
 ---
 
 **Remember**: Run `npm install` first to generate `package-lock.json` before deploying to Railway!
-

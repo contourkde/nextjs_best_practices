@@ -175,17 +175,19 @@ For variables used across multiple services:
 ### Setup `.env` File
 
 1. **Copy the example file**:
+
    ```bash
    cp .env.example .env
    ```
 
 2. **Edit `.env`** with your local values:
+
    ```bash
    # Application
    NEXT_PUBLIC_APP_NAME=My Local App
    NEXT_PUBLIC_APP_VERSION=1.0.0-dev
    NODE_ENV=development
-   
+
    # Server
    PORT=3000
    ```
@@ -317,6 +319,7 @@ The template uses Zod to validate environment variables at startup. See `src/cor
 **Problem**: Environment variable is not being read
 
 **Solutions**:
+
 1. Check variable name spelling (case-sensitive)
 2. Restart the development server after changing `.env`
 3. Verify the variable is in the correct `.env` file
@@ -328,6 +331,7 @@ The template uses Zod to validate environment variables at startup. See `src/cor
 **Problem**: Variable is `undefined` in client-side code
 
 **Solutions**:
+
 1. Add `NEXT_PUBLIC_` prefix to the variable name
 2. Rebuild the application (`npm run build`)
 3. Restart the server
@@ -337,6 +341,7 @@ The template uses Zod to validate environment variables at startup. See `src/cor
 **Problem**: Application fails to start with validation error
 
 **Solutions**:
+
 1. Check the error message for the specific variable
 2. Verify the variable value matches the expected type
 3. Check the Zod schema in `app.config.ts`
@@ -378,4 +383,3 @@ PORT=3000
 ---
 
 **Need help?** Check the [Railway Discord](https://discord.gg/railway) or open an issue on GitHub.
-

@@ -27,4 +27,3 @@ export interface HealthCheckResponse {
     [key: string]: boolean | undefined;
   };
 }
-

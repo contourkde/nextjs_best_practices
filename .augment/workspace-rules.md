@@ -5,6 +5,7 @@ This file contains AI assistant rules and guidelines for working with this Next.
 ## Project Overview
 
 This is a production-ready Next.js template optimized for Railway deployment, featuring:
+
 - Screaming Architecture (feature-based structure)
 - TypeScript with strict configuration
 - Railway-optimized deployment
@@ -25,6 +26,7 @@ src/
 ```
 
 **When adding new features:**
+
 1. Create a new directory in `src/features/`
 2. Implement business logic in service files
 3. Add types in `types.ts` if needed
@@ -34,6 +36,7 @@ src/
 ### Dependency Flow
 
 Always follow the dependency rule:
+
 - `app/` → `features/` → `core/`
 - `features/` → `infrastructure/`
 - `core/` never depends on `features/`, `infrastructure/`, or `app/`
@@ -196,6 +199,7 @@ refactor/code-improvement
 ### Pre-commit Checks
 
 Husky runs these checks before commit:
+
 - ESLint
 - Prettier
 - Type checking
@@ -203,6 +207,7 @@ Husky runs these checks before commit:
 ### CI/CD
 
 GitHub Actions runs:
+
 - Linting
 - Type checking
 - Tests
@@ -312,4 +317,3 @@ When working with this project:
 - [TypeScript Documentation](https://www.typescriptlang.org/docs)
 - [Screaming Architecture](https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html)
 - [Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
-
