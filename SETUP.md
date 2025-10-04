@@ -24,8 +24,8 @@ Before you begin, ensure you have the following installed:
 **Option B: Clone Directly**
 
 ```bash
-git clone https://github.com/contourkde/nextjs_best_practices.git
-cd nextjs_best_practices
+git clone https://github.com/your-username/nextjs-railway-template.git
+cd nextjs-railway-template
 ```
 
 ### 2. Install Dependencies

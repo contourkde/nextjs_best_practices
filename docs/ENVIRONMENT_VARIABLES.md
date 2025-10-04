@@ -139,7 +139,7 @@ RAILWAY_SERVICE_ID=be961dfd-8d1c-481e-9106-ca87bac0143e
 ### Via Railway Dashboard
 
 1. **Navigate to your project** in the Railway dashboard
-2. **Click on your service** (e.g., "stunning-fascination")
+2. **Click on your service** (e.g., "your-project-name")
 3. **Go to the "Variables" tab**
 4. **Click "+ New Variable"**
 5. **Enter the variable name and value**

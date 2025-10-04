@@ -200,10 +200,10 @@ Build and run:
 
 ```bash
 # Build image
-docker build -t nextjs_best_practices .
+docker build -t nextjs-railway-template .
 
 # Run container
-docker run -p 3000:3000 nextjs_best_practices
+docker run -p 3000:3000 nextjs-railway-template
 ```
 
 ### Kubernetes
@@ -227,7 +227,7 @@ spec:
     spec:
       containers:
         - name: nextjs
-          image: your-registry/nextjs_best_practices:latest
+          image: your-registry/nextjs-railway-template:latest
           ports:
             - containerPort: 3000
           env:

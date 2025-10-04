@@ -6,28 +6,28 @@ This guide will help you create a GitHub repository for this Next.js Railway Tem
 
 ### Option A: Via GitHub Web Interface (Recommended)
 
-1. **Go to GitHub** and sign in to your account (https://github.com/contourkde)
+1. **Go to GitHub** and sign in to your account
 
 2. **Create a new repository**:
    - Click the "+" icon in the top right corner
    - Select "New repository"
 
 3. **Configure the repository**:
-   - **Repository name**: `nextjs_best_practices`
+   - **Repository name**: `nextjs-railway-template` (or your preferred name)
    - **Description**: `Production-ready Next.js template optimized for Railway deployment with Screaming Architecture, TypeScript, and comprehensive documentation`
-   - **Visibility**: ✅ **Private** (recommended for templates)
+   - **Visibility**: Choose **Public** or **Private** based on your needs
    - **Initialize repository**: ❌ **Do NOT** check any boxes (no README, .gitignore, or license)
    - Click "Create repository"
 
 4. **Copy the repository URL** (you'll need this in Step 2)
-   - Example: `https://github.com/contourkde/nextjs_best_practices.git`
+   - Example: `https://github.com/your-username/nextjs-railway-template.git`
 
 ### Option B: Via GitHub CLI
 
 If you have GitHub CLI installed:
 
 ```bash
-gh repo create nextjs_best_practices \
+gh repo create nextjs-railway-template \
   --private \
   --description "Production-ready Next.js template optimized for Railway deployment" \
   --source=. \
@@ -41,10 +41,10 @@ gh repo create nextjs_best_practices \
 
 ```bash
 # Navigate to the project directory
-cd /home/contourkde/Documents/augment-projects/railway/nextjs_template
+cd /home/your-username/Documents/augment-projects/railway/nextjs_template
 
 # Add the remote repository
-git remote add origin https://github.com/contourkde/nextjs_best_practices.git
+git remote add origin https://github.com/your-username/nextjs-railway-template.git
 
 # Verify the remote was added
 git remote -v
@@ -63,9 +63,9 @@ The code is already pushed! Skip to Step 3.
 
 1. **Open Railway Dashboard**:
    - Go to https://railway.app
-   - Navigate to your project: "stunning-fascination"
+   - Navigate to your project
 
-2. **Click on your service** (the one currently deployed)
+2. **Click on your service** (the one you want to deploy)
 
 3. **Go to Settings tab**
 
@@ -74,10 +74,10 @@ The code is already pushed! Skip to Step 3.
 5. **Authorize Railway** to access your GitHub account (if not already done)
 
 6. **Select the repository**:
-   - Choose `contourkde/nextjs_best_practices`
+   - Choose `your-username/nextjs-railway-template`
 
 7. **Configure deployment settings**:
-   - **Branch**: `master` (or `main` if you renamed it)
+   - **Branch**: `main` or `master` (whichever you're using)
    - **Root Directory**: Leave empty (deploy from root)
    - **Build Command**: Will use `railway.json` configuration
    - **Start Command**: Will use `railway.json` configuration
@@ -88,15 +88,15 @@ The code is already pushed! Skip to Step 3.
 
 ```bash
 # Navigate to the project directory
-cd /home/contourkde/Documents/augment-projects/railway/nextjs_template
+cd /home/your-username/Documents/augment-projects/railway/nextjs_template
 
 # Link to the Railway service
 railway link
 
 # The CLI will prompt you to select:
-# 1. Project: stunning-fascination
+# 1. Project: your-project-name
 # 2. Environment: production
-# 3. Service: stunning-fascination
+# 3. Service: your-project-name
 
 # Deploy from GitHub
 railway up --detach
@@ -122,7 +122,7 @@ railway up --detach
    ```bash
    # Edit README.md or any file
    echo "\n## Test Auto-Deploy" >> README.md
-   
+
    # Commit and push
    git add README.md
    git commit -m "test: verify auto-deployment"
@@ -143,7 +143,7 @@ railway up --detach
    ```bash
    # Required
    NODE_ENV=production
-   
+
    # Recommended (customize these)
    NEXT_PUBLIC_APP_NAME=Next.js Railway Template
    NEXT_PUBLIC_APP_VERSION=1.0.0
@@ -167,7 +167,7 @@ Now that you have a GitHub repository, update the documentation files with the c
 ```bash
 # Run this command to update all documentation files
 find . -type f \( -name "*.md" -o -name "*.json" \) \
-  -exec sed -i 's|https://github.com/contourkde/nextjs_best_practices|https://github.com/contourkde/nextjs_best_practices|g' {} +
+  -exec sed -i 's|https://github.com/your-username/nextjs-railway-template|https://github.com/your-username/nextjs-railway-template|g' {} +
 
 # Commit the changes
 git add .
@@ -337,4 +337,3 @@ railway open
 ---
 
 **Need help?** Open an issue on GitHub or ask in the [Railway Discord](https://discord.gg/railway).
-

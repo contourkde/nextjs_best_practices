@@ -6,8 +6,8 @@ A quick reference for common tasks and commands in the Next.js Railway Template.
 
 ```bash
 # Clone and setup
-git clone https://github.com/contourkde/nextjs_best_practices.git
-cd nextjs_best_practices
+git clone https://github.com/your-username/nextjs-railway-template.git
+cd nextjs-railway-template
 npm install
 cp .env.example .env
 

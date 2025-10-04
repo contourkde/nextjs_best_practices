@@ -5,6 +5,7 @@
 ### 1. Build Configuration Updated ✓
 
 **Changed from Nixpacks to Railpack:**
+
 - ✅ Removed deprecated `"builder": "NIXPACKS"` from `railway.json`
 - ✅ Railway now automatically uses **Railpack** (modern, recommended builder)
 - ✅ Deleted `nixpacks.toml` (no longer needed)
@@ -12,6 +13,7 @@
 - ✅ Fixed start command to use standalone output: `node .next/standalone/server.js`
 
 **Current `railway.json` configuration:**
+
 ```json
 {
   "$schema": "https://railway.app/railway.schema.json",
@@ -31,6 +33,7 @@
 ### 2. Environment Variables Documentation ✓
 
 **Created comprehensive documentation:**
+
 - ✅ New file: `docs/ENVIRONMENT_VARIABLES.md` (300+ lines)
 - ✅ Documents all required and optional variables
 - ✅ Explains Railway-provided variables
@@ -42,14 +45,17 @@
 **Key environment variables documented:**
 
 **Required:**
+
 - `NODE_ENV=production`
 
 **Optional:**
+
 - `NEXT_PUBLIC_APP_NAME` - Application name
 - `NEXT_PUBLIC_APP_VERSION` - Application version
 - `PORT` - Server port (Railway sets automatically)
 
 **Railway-Provided:**
+
 - `RAILWAY_ENVIRONMENT`
 - `RAILWAY_PROJECT_ID`
 - `RAILWAY_SERVICE_ID`
@@ -60,6 +66,7 @@
 ### 3. GitHub Repository Setup Guide ✓
 
 **Created comprehensive setup guide:**
+
 - ✅ New file: `GITHUB_SETUP.md` (300+ lines)
 - ✅ Step-by-step instructions for creating GitHub repository
 - ✅ Instructions for connecting Railway to GitHub
@@ -71,6 +78,7 @@
 ### 4. Documentation Updates ✓
 
 **Updated multiple documentation files:**
+
 - ✅ `README.md` - Added GitHub setup section and environment variables info
 - ✅ `docs/DEPLOYMENT.md` - Updated Railway configuration section with Railpack info
 - ✅ `docs/DEPLOYMENT.md` - Enhanced environment variables section
@@ -80,6 +88,7 @@
 ### 5. Code Committed ✓
 
 **All changes committed to git:**
+
 - ✅ Commit 1: "fix: update start command for standalone output"
 - ✅ Commit 2: "feat: update to Railpack builder and add environment variables documentation"
 - ✅ Commit 3: "docs: add comprehensive environment variables guide and GitHub setup instructions"
@@ -91,22 +100,25 @@
 **You need to manually create the GitHub repository because I don't have permission.**
 
 **Quick Steps:**
+
 1. Go to https://github.com/new
-2. Repository name: `nextjs_best_practices`
+2. Repository name: `nextjs-railway-template`
 3. Description: `Production-ready Next.js template optimized for Railway deployment`
 4. Visibility: **Private** ✓
 5. Do NOT initialize with README, .gitignore, or license
 6. Click "Create repository"
 
 **Then push the code:**
+
 ```bash
-cd /home/contourkde/Documents/augment-projects/railway/nextjs_template
+# Navigate to your project directory
+cd /path/to/your/nextjs-railway-template
 
 # Add remote
-git remote add origin https://github.com/contourkde/nextjs_best_practices.git
+git remote add origin https://github.com/your-username/nextjs-railway-template.git
 
 # Push code
-git push -u origin master
+git push -u origin main
 ```
 
 **Detailed instructions:** See [GITHUB_SETUP.md](./GITHUB_SETUP.md)
@@ -116,11 +128,11 @@ git push -u origin master
 **After creating the repository:**
 
 1. **Open Railway Dashboard**: https://railway.app
-2. **Go to your project**: "stunning-fascination"
+2. **Go to your project**: "your-project-name"
 3. **Click on your service**
 4. **Go to Settings** → **Source**
 5. **Click "Connect Repo"**
-6. **Select**: `contourkde/nextjs_best_practices`
+6. **Select**: `your-username/nextjs-railway-template`
 7. **Configure**:
    - Branch: `master`
    - Root Directory: (leave empty)
@@ -147,6 +159,7 @@ NEXT_PUBLIC_APP_VERSION=1.0.0
 3. **Click "Deploy"** to apply changes
 
 **Railway automatically provides** these (don't set them):
+
 - `PORT`
 - `RAILWAY_ENVIRONMENT`
 - `RAILWAY_PROJECT_ID`
@@ -160,10 +173,11 @@ NEXT_PUBLIC_APP_VERSION=1.0.0
 **After connecting GitHub and setting variables:**
 
 1. **Trigger a deployment**:
+
    ```bash
    # Make a small change
    echo "\n## Deployment Test" >> README.md
-   
+
    # Commit and push
    git add README.md
    git commit -m "test: verify auto-deployment from GitHub"
@@ -187,7 +201,7 @@ NEXT_PUBLIC_APP_VERSION=1.0.0
 ```bash
 # This command will update all occurrences of the placeholder URL
 find . -type f \( -name "*.md" -o -name "*.json" \) \
-  -exec sed -i 's|https://github.com/contourkde/nextjs_best_practices|https://github.com/contourkde/nextjs_best_practices|g' {} +
+  -exec sed -i 's|https://github.com/your-username/nextjs-railway-template|https://github.com/your-username/nextjs-railway-template|g' {} +
 
 # Commit the changes
 git add .
@@ -198,6 +212,7 @@ git push origin master
 ## 📊 Current Status
 
 ### Build System
+
 - ✅ **Builder**: Railpack (automatic, no configuration needed)
 - ✅ **Build Command**: `npm run build`
 - ✅ **Start Command**: `node .next/standalone/server.js`
@@ -205,12 +220,14 @@ git push origin master
 - ✅ **Restart Policy**: ON_FAILURE with 10 retries
 
 ### Repository
+
 - ✅ **Local Git**: Initialized and committed
 - ⏳ **GitHub Repository**: Needs to be created manually
 - ⏳ **Remote Connection**: Pending GitHub repository creation
 - ⏳ **Railway Connection**: Pending GitHub repository creation
 
 ### Documentation
+
 - ✅ **Environment Variables**: Comprehensive guide created
 - ✅ **GitHub Setup**: Step-by-step guide created
 - ✅ **Deployment Guide**: Updated with Railpack info
@@ -218,6 +235,7 @@ git push origin master
 - ✅ **README**: Updated with setup instructions
 
 ### Deployment
+
 - ⏳ **GitHub Integration**: Pending repository creation
 - ⏳ **Auto-Deploy**: Pending GitHub connection
 - ⏳ **Environment Variables**: Need to be set in Railway dashboard
@@ -250,11 +268,13 @@ git push origin master
 ## 📚 Documentation Files
 
 ### New Files Created
+
 1. `docs/ENVIRONMENT_VARIABLES.md` - Complete environment variables guide
 2. `GITHUB_SETUP.md` - GitHub repository and Railway connection guide
 3. `DEPLOYMENT_STATUS.md` - This file (status and next steps)
 
 ### Updated Files
+
 1. `railway.json` - Removed Nixpacks, using Railpack
 2. `README.md` - Added GitHub setup and environment variables sections
 3. `docs/DEPLOYMENT.md` - Updated with Railpack configuration
@@ -262,6 +282,7 @@ git push origin master
 5. `INSTALLATION_NOTES.md` - Updated Railway login command
 
 ### Deleted Files
+
 1. `nixpacks.toml` - No longer needed with Railpack
 
 ## 🔍 Verification Checklist
@@ -316,4 +337,3 @@ After completing all pending tasks, verify:
 
 **Last Updated**: 2025-10-04
 **Status**: Ready for GitHub repository creation and Railway connection
-
