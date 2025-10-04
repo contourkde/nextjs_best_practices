@@ -15,9 +15,9 @@ cp .env.example .env
 npm run dev
 ```
 
-## 📁 Project Structure
+## Project Structure
 
-```
+```text
 src/
 ├── app/              # Next.js App Router (routes, layouts)
 ├── features/         # Business features (what the app does)
@@ -194,7 +194,7 @@ const handler = NextAuth({
 export { handler as GET, handler as POST };
 ```
 
-## 🎨 Styling
+## Styling
 
 ### Tailwind Classes
 

@@ -2,7 +2,7 @@
 
 Welcome to the Next.js Railway Template! Follow this checklist to get up and running quickly.
 
-## 📋 Pre-Deployment Checklist
+## Pre-Deployment Checklist
 
 ### Initial Setup
 
@@ -227,7 +227,7 @@ Welcome to the Next.js Railway Template! Follow this checklist to get up and run
   - [ ] All user input validated
   - [ ] Zod schemas for API inputs
 
-## 🎨 Customization Checklist
+## Customization Checklist
 
 ### Add Your Features
 
@@ -280,7 +280,7 @@ Welcome to the Next.js Railway Template! Follow this checklist to get up and run
 - [ ] **Set up analytics** (optional)
   - [ ] Google Analytics, Plausible, or similar
 
-## 🔄 CI/CD Checklist
+## CI/CD Checklist
 
 ### GitHub Actions
 

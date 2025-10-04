@@ -426,7 +426,7 @@ Successfully created a production-ready Next.js template optimized for Railway d
 6. **Augment Integration** - AI development guidelines
 7. **Developer Tools** - ESLint, Prettier, Husky, VS Code config
 
-## 🔄 Future Enhancements (Suggested)
+## Future Enhancements (Suggested)
 
 - Database integration examples (PostgreSQL, MongoDB)
 - Authentication examples (NextAuth, Clerk, Auth0)
