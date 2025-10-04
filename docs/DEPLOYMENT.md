@@ -1,0 +1,494 @@
+# Deployment Guide
+
+This guide covers deploying the Next.js Railway Template to various platforms, with a focus on Railway.
+
+## Railway Deployment (Recommended)
+
+### Quick Deploy
+
+The fastest way to deploy is using the Railway template:
+
+[![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/template/your-template-id)
+
+### Manual Railway Deployment
+
+1. **Create Railway Account**
+   - Sign up at [railway.app](https://railway.app)
+   - Connect your GitHub account
+
+2. **Create New Project**
+
+   ```bash
+   # Install Railway CLI
+   npm install -g @railway/cli
+
+   # Login to Railway (use --browserless for headless environments)
+   railway login --browserless
+
+   # Initialize project
+   railway init
+
+   # Link to your repository
+   railway link
+   ```
+
+3. **Configure Environment Variables**
+
+   In Railway dashboard, add these variables:
+
+   ```
+   NEXT_PUBLIC_APP_NAME=Your App Name
+   NEXT_PUBLIC_APP_VERSION=1.0.0
+   NODE_ENV=production
+   ```
+
+   Railway automatically provides:
+   - `PORT`
+   - `RAILWAY_ENVIRONMENT`
+   - `RAILWAY_PROJECT_ID`
+   - `RAILWAY_SERVICE_ID`
+
+4. **Deploy**
+
+   ```bash
+   # Deploy current branch
+   railway up
+
+   # Or push to GitHub (auto-deploys)
+   git push origin main
+   ```
+
+5. **Verify Deployment**
+   - Check health endpoint: `https://your-app.railway.app/api/health`
+   - View logs in Railway dashboard
+   - Monitor metrics
+
+### Railway Configuration
+
+The template includes `railway.json`:
+
+```json
+{
+  "$schema": "https://railway.app/railway.schema.json",
+  "build": {
+    "builder": "NIXPACKS",
+    "buildCommand": "npm run build"
+  },
+  "deploy": {
+    "startCommand": "npm start",
+    "healthcheckPath": "/api/health",
+    "healthcheckTimeout": 100,
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 10
+  }
+}
+```
+
+### Custom Domain
+
+1. Go to Railway project settings
+2. Click "Generate Domain" or add custom domain
+3. For custom domain:
+   - Add CNAME record pointing to Railway
+   - Wait for DNS propagation
+   - SSL certificate is automatically provisioned
+
+## Alternative Platforms
+
+### Vercel
+
+```bash
+# Install Vercel CLI
+npm install -g vercel
+
+# Deploy
+vercel
+
+# Production deployment
+vercel --prod
+```
+
+**Configuration:**
+
+- Create `vercel.json` if needed
+- Set environment variables in Vercel dashboard
+- Remove `output: 'standalone'` from `next.config.js`
+
+### Docker Deployment
+
+Create `Dockerfile`:
+
+```dockerfile
+FROM node:18-alpine AS base
+
+# Install dependencies only when needed
+FROM base AS deps
+RUN apk add --no-cache libc6-compat
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci
+
+# Rebuild the source code only when needed
+FROM base AS builder
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+
+RUN npm run build
+
+# Production image
+FROM base AS runner
+WORKDIR /app
+
+ENV NODE_ENV production
+
+RUN addgroup --system --gid 1001 nodejs
+RUN adduser --system --uid 1001 nextjs
+
+COPY --from=builder /app/public ./public
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+
+USER nextjs
+
+EXPOSE 3000
+
+ENV PORT 3000
+
+CMD ["node", "server.js"]
+```
+
+Build and run:
+
+```bash
+# Build image
+docker build -t nextjs-railway-template .
+
+# Run container
+docker run -p 3000:3000 nextjs-railway-template
+```
+
+### Kubernetes
+
+Create `k8s/deployment.yaml`:
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nextjs-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nextjs-app
+  template:
+    metadata:
+      labels:
+        app: nextjs-app
+    spec:
+      containers:
+        - name: nextjs
+          image: your-registry/nextjs-railway-template:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: 'production'
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nextjs-service
+spec:
+  selector:
+    app: nextjs-app
+  ports:
+    - port: 80
+      targetPort: 3000
+  type: LoadBalancer
+```
+
+Deploy:
+
+```bash
+kubectl apply -f k8s/deployment.yaml
+```
+
+## Environment-Specific Configuration
+
+### Development
+
+```env
+NODE_ENV=development
+NEXT_PUBLIC_APP_NAME=Next.js Railway Template (Dev)
+```
+
+### Staging
+
+```env
+NODE_ENV=production
+NEXT_PUBLIC_APP_NAME=Next.js Railway Template (Staging)
+RAILWAY_ENVIRONMENT=staging
+```
+
+### Production
+
+```env
+NODE_ENV=production
+NEXT_PUBLIC_APP_NAME=Next.js Railway Template
+RAILWAY_ENVIRONMENT=production
+```
+
+## Database Setup
+
+### PostgreSQL on Railway
+
+1. **Add PostgreSQL Service**
+
+   ```bash
+   railway add postgresql
+   ```
+
+2. **Get Connection String**
+   - Railway automatically provides `DATABASE_URL`
+   - Use in your application
+
+3. **Run Migrations**
+   ```bash
+   railway run npm run migrate
+   ```
+
+### Redis on Railway
+
+```bash
+railway add redis
+```
+
+Railway provides `REDIS_URL` automatically.
+
+## Monitoring and Logging
+
+### Railway Logs
+
+```bash
+# View logs
+railway logs
+
+# Follow logs
+railway logs --follow
+```
+
+### Custom Logging
+
+Add structured logging:
+
+```typescript
+export function log(level: string, message: string, metadata?: object) {
+  console.log(
+    JSON.stringify({
+      level,
+      message,
+      timestamp: new Date().toISOString(),
+      ...metadata,
+    })
+  );
+}
+```
+
+### Error Tracking
+
+Integrate error tracking service:
+
+```typescript
+// Example with Sentry
+import * as Sentry from '@sentry/nextjs';
+
+Sentry.init({
+  dsn: process.env.SENTRY_DSN,
+  environment: process.env.RAILWAY_ENVIRONMENT,
+});
+```
+
+## Performance Optimization
+
+### Build Optimization
+
+```bash
+# Analyze bundle size
+npm run build
+```
+
+### Caching Strategy
+
+```typescript
+// app/api/data/route.ts
+export const revalidate = 3600; // Revalidate every hour
+
+export async function GET() {
+  // Cached response
+}
+```
+
+### CDN Configuration
+
+- Static assets automatically served from CDN
+- Configure cache headers in `next.config.js`
+
+## Security Checklist
+
+- [ ] Environment variables configured
+- [ ] Secrets not committed to repository
+- [ ] HTTPS enabled (automatic on Railway)
+- [ ] Security headers configured
+- [ ] Rate limiting implemented (if needed)
+- [ ] CORS configured properly
+- [ ] Input validation in place
+- [ ] Error messages don't leak sensitive info
+
+## Rollback Strategy
+
+### Railway Rollback
+
+```bash
+# View deployments
+railway status
+
+# Rollback to previous deployment
+railway rollback
+```
+
+### Manual Rollback
+
+```bash
+# Revert to previous commit
+git revert HEAD
+git push origin main
+```
+
+## Scaling
+
+### Horizontal Scaling
+
+Railway automatically scales based on:
+
+- CPU usage
+- Memory usage
+- Request volume
+
+Configure in Railway dashboard.
+
+### Vertical Scaling
+
+Upgrade Railway plan for:
+
+- More memory
+- More CPU
+- Higher limits
+
+## Troubleshooting
+
+### Build Failures
+
+```bash
+# Check build logs
+railway logs --deployment
+
+# Common issues:
+# - Missing dependencies: npm install
+# - Type errors: npm run type-check
+# - Linting errors: npm run lint
+```
+
+### Runtime Errors
+
+```bash
+# Check application logs
+railway logs --follow
+
+# Common issues:
+# - Missing environment variables
+# - Database connection issues
+# - Port conflicts
+```
+
+### Health Check Failures
+
+- Verify `/api/health` endpoint works locally
+- Check health check timeout settings
+- Review application startup time
+
+## Backup and Recovery
+
+### Database Backups
+
+```bash
+# Railway automatic backups enabled by default
+# Manual backup:
+railway run pg_dump > backup.sql
+```
+
+### Restore from Backup
+
+```bash
+railway run psql < backup.sql
+```
+
+## CI/CD Integration
+
+### GitHub Actions
+
+Create `.github/workflows/deploy.yml`:
+
+```yaml
+name: Deploy to Railway
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Use Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - name: Deploy to Railway
+        run: railway up
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+```
+
+## Support
+
+- Railway Documentation: https://docs.railway.app
+- Railway Discord: https://discord.gg/railway
+- GitHub Issues: Report bugs and request features
+
+---
+
+**Next Steps:**
+
+- Set up monitoring
+- Configure custom domain
+- Add database if needed
+- Implement CI/CD pipeline
