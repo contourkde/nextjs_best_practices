@@ -13,7 +13,7 @@ Production-ready Next.js starter with clean architecture, full TypeScript suppor
 While other templates focus on adding every possible feature, this template focuses on what actually matters for production applications:
 
 - **Clean Architecture** - Code organized by what it does, not by framework conventions
-- **Railway-Native** - Deploys perfectly on Railway without configuration headaches  
+- **Railway-Native** - Deploys perfectly on Railway without configuration headaches
 - **Type-Safe Everything** - Runtime validation that matches your TypeScript types
 - **Battle-Tested Patterns** - Proven architecture that scales from MVP to production
 - **Zero Bloat** - Only what you need, nothing you don't
@@ -90,6 +90,7 @@ Open [http://localhost:3000](http://localhost:3000) - you're ready to build.
 **create-next-app** gives you a blank canvas.
 
 **This template** gives you:
+
 - Production-ready architecture
 - Railway deployment configuration
 - Health check endpoints
@@ -102,6 +103,7 @@ Open [http://localhost:3000](http://localhost:3000) - you're ready to build.
 **Most templates** include authentication, databases, payment processing, and everything else.
 
 **This template** gives you:
+
 - Clean foundation to build on
 - Patterns to follow, not features to remove
 - Architecture that scales with your needs
@@ -112,6 +114,7 @@ Open [http://localhost:3000](http://localhost:3000) - you're ready to build.
 **Building from scratch** takes days of configuration.
 
 **This template** gives you:
+
 - Hours of setup compressed into one click
 - Proven patterns from production apps
 - Documentation that explains the why, not just the what
@@ -180,11 +183,13 @@ npm run test:coverage    # Generate coverage report
 ## Adding Your First Feature
 
 1. **Create feature directory:**
+
 ```bash
 mkdir -p src/features/my-feature/{components,__tests__}
 ```
 
 2. **Implement your service:**
+
 ```typescript
 // src/features/my-feature/my-feature.service.ts
 export class MyFeatureService {
@@ -195,6 +200,7 @@ export class MyFeatureService {
 ```
 
 3. **Create API route:**
+
 ```typescript
 // src/app/api/my-feature/route.ts
 import { MyFeatureService } from '@/features/my-feature/my-feature.service';
@@ -206,6 +212,7 @@ export async function GET() {
 ```
 
 4. **Write tests:**
+
 ```typescript
 // src/features/my-feature/__tests__/my-feature.service.test.ts
 describe('MyFeatureService', () => {
@@ -224,4 +231,3 @@ MIT - Use it for anything, no attribution required.
 - **Issues**: [GitHub Issues](https://github.com/your-username/your-repo/issues)
 - **Railway**: [Railway Discord](https://discord.gg/railway)
 - **Next.js**: [Next.js Documentation](https://nextjs.org/docs)
-
