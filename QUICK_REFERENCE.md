@@ -346,6 +346,14 @@ railway variables  # Check Railway variables
 cat .env          # Check local .env
 ```
 
+**SIGTERM errors on Railway**
+
+```bash
+# Problem: npm intercepts SIGTERM signals
+# Solution: Use direct Node execution (already configured in railway.json)
+# Command: node .next/standalone/server.js
+```
+
 ## File Templates
 
 ### Service

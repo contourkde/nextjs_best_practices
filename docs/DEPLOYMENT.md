@@ -462,6 +462,55 @@ railway logs --follow
 # - Port conflicts
 ```
 
+### SIGTERM Errors and Graceful Shutdown
+
+If you see errors like `npm error signal SIGTERM` or your service crashes unexpectedly during shutdown:
+
+**Problem**: When using `npm start` or `npm run start`, npm becomes the main process and intercepts SIGTERM signals. Your Next.js app never receives the shutdown signal and gets force-killed.
+
+**Solution**: Use direct Node execution instead of npm.
+
+This template is already configured correctly in `railway.json`:
+
+```json
+{
+  "deploy": {
+    "startCommand": "node .next/standalone/server.js"
+  }
+}
+```
+
+**If you need to manually set the start command:**
+
+1. Go to your Railway service → **Settings** tab
+2. Scroll to **Deploy** section
+3. Set **Custom Start Command** to:
+   ```bash
+   node .next/standalone/server.js
+   ```
+
+**Why this works:**
+
+- Direct Node execution: Your app receives SIGTERM directly
+- Graceful shutdown: App can clean up resources before exiting
+- No npm wrapper: No signal interception
+
+**Verify it's working:**
+
+```bash
+# Check deployment logs
+railway logs --deployment
+
+# You should see:
+# - "Next.js 14.x.x started"
+# - No SIGTERM errors
+# - Clean shutdown messages
+```
+
+**Related Railway Documentation:**
+
+- [Node.js SIGTERM Handling](https://docs.railway.com/guides/nodejs-sigterm)
+
 ### Health Check Failures
 
 - Verify `/api/health` endpoint works locally
