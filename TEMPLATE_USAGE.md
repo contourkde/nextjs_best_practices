@@ -153,7 +153,7 @@ After deploying or cloning this template, customize it for your project:
   - File storage
   - Analytics
 
-##  Security Considerations
+## Security Considerations
 
 When using this template:
 
@@ -167,7 +167,7 @@ When using this template:
 4. **Enable branch protection** on your repository
 5. **Set up Dependabot** for automated dependency updates (already configured)
 
-##  Documentation
+## Documentation
 
 This template includes comprehensive documentation:
 
@@ -180,7 +180,7 @@ This template includes comprehensive documentation:
 - **docs/RAILWAY.md** - Railway-specific best practices
 - **docs/ENVIRONMENT_VARIABLES.md** - Environment variables guide
 
-##  Learning Resources
+## Learning Resources
 
 To get the most out of this template:
 
@@ -189,7 +189,7 @@ To get the most out of this template:
 3. **Check the test examples** to understand the testing approach
 4. **Explore the Railway documentation** for deployment best practices
 
-##  Contributing Back to the Template
+## Contributing Back to the Template
 
 If you find improvements that would benefit the template:
 

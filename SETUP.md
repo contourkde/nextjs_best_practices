@@ -486,4 +486,4 @@ npm run lint -- --fix
 
 ---
 
-Happy coding! 
+For additional help, refer to the documentation in the `docs/` directory.

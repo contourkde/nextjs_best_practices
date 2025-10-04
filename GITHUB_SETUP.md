@@ -16,7 +16,7 @@ This guide will help you create a GitHub repository for this Next.js Railway Tem
    - **Repository name**: `nextjs-railway-template` (or your preferred name)
    - **Description**: `Production-ready Next.js template optimized for Railway deployment with Screaming Architecture, TypeScript, and comprehensive documentation`
    - **Visibility**: Choose **Public** or **Private** based on your needs
-   - **Initialize repository**:  **Do NOT** check any boxes (no README, .gitignore, or license)
+   - **Initialize repository**: **Do NOT** check any boxes (no README, .gitignore, or license)
    - Click "Create repository"
 
 4. **Copy the repository URL** (you'll need this in Step 2)
@@ -109,8 +109,8 @@ railway up --detach
 1. **In Railway Dashboard**, go to your service settings
 
 2. **Under "Deployments"**, ensure these are enabled:
-   -  **Auto-deploy on push** to the selected branch
-   -  **Auto-deploy on PR** (optional, for preview deployments)
+   - **Auto-deploy on push** to the selected branch
+   - **Auto-deploy on PR** (optional, for preview deployments)
 
 3. **Configure branch**:
    - Production branch: `master` (or `main`)
@@ -181,10 +181,10 @@ git push origin master
 
 2. **Add branch protection rule**:
    - **Branch name pattern**: `master` (or `main`)
-   -  **Require pull request reviews before merging**
-   -  **Require status checks to pass before merging**
-   -  **Require branches to be up to date before merging**
-   -  **Include administrators**
+   - **Require pull request reviews before merging**
+   - **Require status checks to pass before merging**
+   - **Require branches to be up to date before merging**
+   - **Include administrators**
 
 3. **Save changes**
 
@@ -192,12 +192,12 @@ git push origin master
 
 The template includes a GitHub Actions workflow (`.github/workflows/ci.yml`) that will:
 
--  Run on every push and pull request
--  Check code formatting (Prettier)
--  Run linting (ESLint)
--  Type-check TypeScript
--  Run tests (Jest)
--  Build the application
+- Run on every push and pull request
+- Check code formatting (Prettier)
+- Run linting (ESLint)
+- Type-check TypeScript
+- Run tests (Jest)
+- Build the application
 
 **Verify it's working**:
 
