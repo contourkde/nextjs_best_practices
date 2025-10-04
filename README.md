@@ -4,16 +4,16 @@
 
 A production-ready Next.js template optimized for Railway deployment, featuring Screaming Architecture, TypeScript, and modern best practices.
 
-## ✨ Features
+## Features
 
-- 🚂 **Railway Optimized** - Pre-configured for seamless Railway deployment
-- 🏗️ **Screaming Architecture** - Feature-based structure that communicates business intent
-- 📘 **TypeScript First** - Full type safety with strict configuration
-- ✅ **Production Ready** - Security headers, error handling, and monitoring
-- ⚡ **Developer Experience** - ESLint, Prettier, Husky pre-configured
-- 🎨 **Modern Stack** - Next.js 14, React 18, Tailwind CSS
+- **Railway Optimized** - Pre-configured for seamless Railway deployment
+- **Screaming Architecture** - Feature-based structure that communicates business intent
+- **TypeScript First** - Full type safety with strict configuration
+- **Production Ready** - Security headers, error handling, and monitoring
+- **Developer Experience** - ESLint, Prettier, Husky pre-configured
+- **Modern Stack** - Next.js 14, React 18, Tailwind CSS
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Deploy to Railway
 
@@ -55,9 +55,9 @@ If you're setting up this template for the first time:
 
 For complete setup instructions, see [GITHUB_SETUP.md](./GITHUB_SETUP.md).
 
-## 📁 Project Structure
+## Project Structure
 
-```
+```text
 nextjs-railway-template/
 ├── src/
 │   ├── features/           # Business features (Screaming Architecture)
@@ -76,7 +76,7 @@ nextjs-railway-template/
 └── config files
 ```
 
-## 🛠️ Available Scripts
+## Available Scripts
 
 ```bash
 npm run dev          # Start development server
@@ -88,7 +88,7 @@ npm run format       # Format code with Prettier
 npm test             # Run tests
 ```
 
-## 🔧 Configuration
+## Configuration
 
 ### Environment Variables
 
@@ -123,16 +123,16 @@ The template includes `railway.json` for Railway-specific configuration:
 }
 ```
 
-## 📊 Health Checks
+## Health Checks
 
 The template includes built-in health check endpoints:
 
 - `GET /api/health` - Basic health check (used by Railway)
 - `GET /api/system` - Detailed system information
 
-## 🏗️ Architecture
+## Architecture
 
-This template follows **Screaming Architecture** principles:
+This template follows Screaming Architecture principles:
 
 - **Features First**: Code is organized by business features, not technical layers
 - **Clear Intent**: Directory structure communicates what the application does
@@ -141,7 +141,7 @@ This template follows **Screaming Architecture** principles:
 
 See [ARCHITECTURE.md](./docs/ARCHITECTURE.md) for detailed architecture documentation.
 
-## 🧪 Testing
+## Testing
 
 ```bash
 npm test              # Run all tests
@@ -149,7 +149,7 @@ npm run test:watch    # Run tests in watch mode
 npm run test:coverage # Generate coverage report
 ```
 
-## 🚢 Deployment
+## Deployment
 
 ### Railway Deployment
 
@@ -167,22 +167,22 @@ npm run build
 npm start
 ```
 
-## 📚 Documentation
+## Documentation
 
 - [Architecture Guide](./docs/ARCHITECTURE.md)
 - [Contributing Guide](./docs/CONTRIBUTING.md)
 - [Deployment Guide](./docs/DEPLOYMENT.md)
 - [Railway Best Practices](./docs/RAILWAY.md)
 
-## 🤝 Contributing
+## Contributing
 
-Contributions are welcome! Please read our [Contributing Guide](./docs/CONTRIBUTING.md) for details.
+Contributions are welcome. Please read the [Contributing Guide](./docs/CONTRIBUTING.md) for details.
 
-## 📄 License
+## License
 
 MIT License - see [LICENSE](./LICENSE) for details.
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - Built with [Next.js](https://nextjs.org/)
 - Deployed on [Railway](https://railway.app/)
@@ -190,4 +190,4 @@ MIT License - see [LICENSE](./LICENSE) for details.
 
 ---
 
-**Need help?** Check out the [documentation](./docs/) or open an issue.
+For questions or issues, check the [documentation](./docs/) or open an issue.

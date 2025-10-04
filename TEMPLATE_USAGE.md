@@ -1,50 +1,50 @@
 # Using This Template
 
-This is a **Railway Marketplace Template** designed to be used as a starting point for your Next.js projects.
+This Railway Marketplace Template is designed as a starting point for Next.js projects.
 
-## 🎯 Template Purpose
+## Template Purpose
 
 This template provides a production-ready Next.js application with:
 
-- ✅ **Railway optimization** - Pre-configured for seamless Railway deployment
-- ✅ **Screaming Architecture** - Feature-based structure that communicates business intent
-- ✅ **TypeScript** - Full type safety throughout the application
-- ✅ **Testing setup** - Jest and React Testing Library configured
-- ✅ **Code quality tools** - ESLint, Prettier, Husky pre-commit hooks
-- ✅ **Comprehensive documentation** - 10+ documentation files
-- ✅ **Health checks** - Built-in health and system info endpoints
-- ✅ **Environment validation** - Zod schemas for runtime type checking
+- **Railway optimization** - Pre-configured for seamless Railway deployment
+- **Screaming Architecture** - Feature-based structure that communicates business intent
+- **TypeScript** - Full type safety throughout the application
+- **Testing setup** - Jest and React Testing Library configured
+- **Code quality tools** - ESLint, Prettier, Husky pre-commit hooks
+- **Comprehensive documentation** - Multiple documentation files
+- **Health checks** - Built-in health and system info endpoints
+- **Environment validation** - Zod schemas for runtime type checking
 
-## 🚀 Quick Start (Railway Marketplace)
+## Quick Start
 
 ### Deploy Directly from Railway
 
-1. **Click the "Deploy on Railway" button** in the README
-2. **Configure your template**:
+1. Click the "Deploy on Railway" button in the README
+2. Configure your template:
    - Set `NEXT_PUBLIC_APP_NAME` to your app name
    - Set `NEXT_PUBLIC_APP_VERSION` to your version
-3. **Deploy** - Railway will automatically build and deploy your app
-4. **Customize** - Clone the deployed repository and start building your features
+3. Railway will automatically build and deploy your app
+4. Clone the deployed repository and start building your features
 
 ### Use as GitHub Template
 
-1. **Click "Use this template"** on GitHub
-2. **Create your repository** from the template
-3. **Clone your new repository**:
+1. Click "Use this template" on GitHub
+2. Create your repository from the template
+3. Clone your new repository:
    ```bash
    git clone https://github.com/your-username/your-project-name.git
    cd your-project-name
    ```
-4. **Install dependencies**:
+4. Install dependencies:
    ```bash
    npm install
    ```
-5. **Start development**:
+5. Start development:
    ```bash
    npm run dev
    ```
 
-## 📝 Customization Checklist
+## Customization Checklist
 
 After deploying or cloning this template, customize it for your project:
 
@@ -153,7 +153,7 @@ After deploying or cloning this template, customize it for your project:
   - File storage
   - Analytics
 
-## 🔒 Security Considerations
+##  Security Considerations
 
 When using this template:
 
@@ -167,7 +167,7 @@ When using this template:
 4. **Enable branch protection** on your repository
 5. **Set up Dependabot** for automated dependency updates (already configured)
 
-## 📚 Documentation
+##  Documentation
 
 This template includes comprehensive documentation:
 
@@ -180,7 +180,7 @@ This template includes comprehensive documentation:
 - **docs/RAILWAY.md** - Railway-specific best practices
 - **docs/ENVIRONMENT_VARIABLES.md** - Environment variables guide
 
-## 🎓 Learning Resources
+##  Learning Resources
 
 To get the most out of this template:
 
@@ -189,7 +189,7 @@ To get the most out of this template:
 3. **Check the test examples** to understand the testing approach
 4. **Explore the Railway documentation** for deployment best practices
 
-## 🤝 Contributing Back to the Template
+##  Contributing Back to the Template
 
 If you find improvements that would benefit the template:
 
@@ -205,88 +205,82 @@ Please ensure:
 - Documentation is updated
 - Tests are included
 
-## 📞 Support
+## Support
 
 - **Template Issues**: Report issues on the template repository
 - **Railway Support**: https://discord.gg/railway
 - **Next.js Documentation**: https://nextjs.org/docs
 - **TypeScript Documentation**: https://www.typescriptlang.org/docs
 
-## ✨ What's Included
+## What's Included
 
 ### Core Features
 
-- ✅ Next.js 14 with App Router
-- ✅ TypeScript 5.5 with strict mode
-- ✅ Tailwind CSS 3.4
-- ✅ Screaming Architecture (feature-based structure)
-- ✅ Health check endpoint (`/api/health`)
-- ✅ System info endpoint (`/api/system`)
+- Next.js 14 with App Router
+- TypeScript 5.5 with strict mode
+- Tailwind CSS 3.4
+- Screaming Architecture (feature-based structure)
+- Health check endpoint (`/api/health`)
+- System info endpoint (`/api/system`)
 
 ### Development Tools
 
-- ✅ ESLint for code linting
-- ✅ Prettier for code formatting
-- ✅ Husky for git hooks
-- ✅ lint-staged for pre-commit checks
-- ✅ VS Code configuration
+- ESLint for code linting
+- Prettier for code formatting
+- Husky for git hooks
+- lint-staged for pre-commit checks
+- VS Code configuration
 
 ### Testing
 
-- ✅ Jest testing framework
-- ✅ React Testing Library
-- ✅ Example tests for services and config
-- ✅ Coverage reporting
+- Jest testing framework
+- React Testing Library
+- Example tests for services and config
+- Coverage reporting
 
 ### CI/CD
 
-- ✅ GitHub Actions workflow
-- ✅ Automated testing on push/PR
-- ✅ Build verification
-- ✅ Type checking
-- ✅ Linting
+- GitHub Actions workflow
+- Automated testing on push/PR
+- Build verification
+- Type checking
+- Linting
 
 ### Railway Integration
 
-- ✅ `railway.json` configuration
-- ✅ Railpack builder (automatic)
-- ✅ Health check configuration
-- ✅ Restart policy
-- ✅ Environment variable validation
+- `railway.json` configuration
+- Railpack builder (automatic)
+- Health check configuration
+- Restart policy
+- Environment variable validation
 
-## 🎯 Next Steps
+## Next Steps
 
-1. **Customize the template** using the checklist above
-2. **Add your features** in `src/features/`
-3. **Write tests** for your code
-4. **Deploy to Railway** and verify everything works
-5. **Start building** your application!
+1. Customize the template using the checklist above
+2. Add your features in `src/features/`
+3. Write tests for your code
+4. Deploy to Railway and verify everything works
+5. Start building your application
 
-## 📄 License
+## License
 
 This template is MIT licensed. You can use it for any purpose, commercial or non-commercial.
 
 When using this template, you are free to:
 
-- ✅ Use it for commercial projects
-- ✅ Modify it as needed
-- ✅ Distribute your modified version
-- ✅ Use it privately
+- Use it for commercial projects
+- Modify it as needed
+- Distribute your modified version
+- Use it privately
 
 You are not required to:
 
-- ❌ Include the original license in your project
-- ❌ Credit the template authors
-- ❌ Share your modifications
+- Include the original license in your project
+- Credit the template authors
+- Share your modifications
 
-However, we appreciate:
+Contributions back to the template are appreciated:
 
-- ⭐ Stars on the template repository
-- 🐛 Bug reports and feature requests
-- 🤝 Contributions back to the template
-
----
-
-**Happy coding!** 🚀
-
-If you build something awesome with this template, we'd love to hear about it!
+- Stars on the template repository
+- Bug reports and feature requests
+- Pull requests with improvements

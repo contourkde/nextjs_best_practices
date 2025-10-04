@@ -486,4 +486,4 @@ npm run lint -- --fix
 
 ---
 
-Happy coding! 🚀
+Happy coding! 

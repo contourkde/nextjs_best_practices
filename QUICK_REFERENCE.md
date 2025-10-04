@@ -2,7 +2,7 @@
 
 A quick reference for common tasks and commands in the Next.js Railway Template.
 
-## 🚀 Quick Start
+##  Quick Start
 
 ```bash
 # Clone and setup
@@ -25,7 +25,7 @@ src/
 └── infrastructure/  # External integrations (Railway, DB, etc.)
 ```
 
-## 🛠️ Common Commands
+##  Common Commands
 
 ### Development
 
@@ -84,7 +84,7 @@ railway variables            # List all variables
 
 **See [docs/ENVIRONMENT_VARIABLES.md](./docs/ENVIRONMENT_VARIABLES.md) for complete documentation.**
 
-## 📝 Adding Features
+##  Adding Features
 
 ### 1. Create Feature Structure
 
@@ -128,7 +128,7 @@ describe('MyFeatureService', () => {
 });
 ```
 
-## 🔧 Configuration
+##  Configuration
 
 ### Environment Variables
 
@@ -151,7 +151,7 @@ const appConfigSchema = z.object({
 });
 ```
 
-## 🗄️ Database Integration
+## 🗄 Database Integration
 
 ### PostgreSQL
 
@@ -223,7 +223,7 @@ export function Button({ label }: { label: string }) {
 }
 ```
 
-## 🧪 Testing Patterns
+##  Testing Patterns
 
 ### Unit Test
 
@@ -272,7 +272,7 @@ npm update                # Update all
 npm update package-name   # Update specific package
 ```
 
-## 🚢 Deployment
+##  Deployment
 
 ### Railway
 
@@ -301,7 +301,7 @@ railway variables
 railway variables delete KEY
 ```
 
-## 🐛 Debugging
+##  Debugging
 
 ### Check Health
 
@@ -346,7 +346,7 @@ railway variables  # Check Railway variables
 cat .env          # Check local .env
 ```
 
-## 📚 File Templates
+##  File Templates
 
 ### Service
 
@@ -432,7 +432,7 @@ export type Status = 'active' | 'inactive';
 7. **Use Railway CLI**: Faster than web dashboard
 8. **Check health endpoint**: First step in debugging
 
-## 🎯 Checklist for New Features
+##  Checklist for New Features
 
 - [ ] Create feature directory structure
 - [ ] Implement service with business logic
@@ -443,7 +443,7 @@ export type Status = 'active' | 'inactive';
 - [ ] Test locally
 - [ ] Deploy and verify
 
-## 📞 Getting Help
+##  Getting Help
 
 - **Documentation**: Check `docs/` directory
 - **Issues**: Open GitHub issue
