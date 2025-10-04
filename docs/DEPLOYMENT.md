@@ -513,7 +513,142 @@ railway logs --deployment
 
 ### Health Check Failures
 
-- Verify `/api/health` endpoint works locally
+If you see "service unavailable" errors or "1/1 replicas never became healthy":
+
+**Problem**: The health check endpoint is not responding within the timeout period. This usually means:
+
+- The application is not starting
+- The application is not listening on the PORT variable
+- The application is crashing during startup
+- The health check timeout is too short
+
+**Diagnosis Steps**:
+
+1. **Check if the app is starting at all**:
+
+   ```bash
+   # View deployment logs
+   railway logs --deployment
+
+   # Look for:
+   # - "Next.js 14.x.x started" (success)
+   # - Error messages during startup
+   # - Configuration validation errors
+   ```
+
+2. **Verify the PORT configuration**:
+
+   ```bash
+   # Check if PORT variable is set
+   railway variables
+
+   # The PORT variable should be automatically set by Railway
+   # If you see it manually set, make sure it matches your app
+   ```
+
+3. **Test the health endpoint locally**:
+
+   ```bash
+   # Build standalone version
+   npm run build
+
+   # Start the standalone server
+   PORT=3000 NODE_ENV=production node .next/standalone/server.js
+
+   # In another terminal, test the health endpoint
+   curl http://localhost:3000/api/health
+
+   # Should return: {"status":"healthy",...}
+   ```
+
+4. **Check for startup errors**:
+
+   ```bash
+   # Look for configuration validation errors
+   railway logs --deployment | grep -i "error\|failed\|validation"
+
+   # Common errors:
+   # - "Configuration validation failed"
+   # - "Invalid application configuration"
+   # - Module not found errors
+   ```
+
+**Common Solutions**:
+
+1. **Ensure NODE_ENV is set**:
+
+   ```bash
+   # Set in Railway dashboard or via CLI
+   railway variables set NODE_ENV=production
+   ```
+
+2. **Increase health check timeout** (if app takes longer to start):
+
+   Update `railway.json`:
+
+   ```json
+   {
+     "deploy": {
+       "healthcheckTimeout": 300
+     }
+   }
+   ```
+
+   Or set via environment variable:
+
+   ```bash
+   railway variables set RAILWAY_HEALTHCHECK_TIMEOUT_SEC=300
+   ```
+
+3. **Verify standalone build includes API routes**:
+
+   ```bash
+   # After building, check if API routes exist
+   ls -la .next/standalone/.next/server/app/api/health/
+
+   # Should show route.js file
+   ```
+
+4. **Check for missing environment variables**:
+
+   The app requires these variables to start:
+   - `NODE_ENV=production` (required)
+   - `NEXT_PUBLIC_APP_NAME` (optional, has default)
+   - `NEXT_PUBLIC_APP_VERSION` (optional, has default)
+
+5. **Simplify the health check** (temporary debugging):
+
+   If the health check is too complex, create a simpler version:
+
+   ```typescript
+   // src/app/api/health/route.ts
+   import { NextResponse } from 'next/server';
+
+   export async function GET() {
+     return NextResponse.json({ status: 'ok' }, { status: 200 });
+   }
+   ```
+
+**Verify it's working**:
+
+```bash
+# After deployment, check the health endpoint
+curl https://your-app.railway.app/api/health
+
+# Should return 200 status code with JSON response
+```
+
+**Railway Health Check Requirements**:
+
+- Endpoint must return HTTP 200 status code
+- Response must be received within timeout period (default: 300s, yours: 100s)
+- App must listen on the PORT environment variable
+- Health check requests come from `healthcheck.railway.app` hostname
+
+**Related Railway Documentation**:
+
+- [Configure Healthchecks](https://docs.railway.com/guides/healthchecks)
+- [Fixing Common Errors](https://docs.railway.com/guides/fixing-common-errors)
 - Check health check timeout settings
 - Review application startup time
 

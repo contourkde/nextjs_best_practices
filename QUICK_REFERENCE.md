@@ -354,6 +354,21 @@ cat .env          # Check local .env
 # Command: node .next/standalone/server.js
 ```
 
+**Health check failures**
+
+```bash
+# Problem: "service unavailable" or "replicas never became healthy"
+# Check deployment logs
+railway logs --deployment
+
+# Verify NODE_ENV is set
+railway variables set NODE_ENV=production
+
+# Test health endpoint locally
+PORT=3000 NODE_ENV=production node .next/standalone/server.js
+curl http://localhost:3000/api/health
+```
+
 ## File Templates
 
 ### Service
