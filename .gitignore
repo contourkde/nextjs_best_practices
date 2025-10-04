@@ -53,4 +53,7 @@ next-env.d.ts
 Thumbs.db
 
 # docs
-/docs/*
+docs/*
+
+# ai
+.augment

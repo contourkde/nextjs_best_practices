@@ -2,7 +2,7 @@
 
 Production-ready Next.js starter with clean architecture, full TypeScript support, and zero-config Railway deployment.
 
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/template/your-template-id)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/gJOG0o?referralCode=fvqeo8&utm_medium=integration&utm_source=template&utm_campaign=generic)
 
 ---
 
