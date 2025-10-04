@@ -7,7 +7,7 @@ This is a production-ready Next.js template optimized for Railway deployment, fe
 ## Project Structure
 
 ```
-nextjs-railway-template/
+nextjs_best_practices/
 ├── .augment/                      # Augment AI configuration
 │   ├── workspace-rules.md         # AI assistant guidelines
 │   └── project-guidelines.md      # Development patterns

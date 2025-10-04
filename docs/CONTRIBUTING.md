@@ -22,8 +22,8 @@ Thank you for considering contributing to the Next.js Railway Template! This gui
 
 ```bash
 # Fork and clone the repository
-git clone https://github.com/yourusername/nextjs-railway-template.git
-cd nextjs-railway-template
+git clone https://github.com/contourkde/nextjs_best_practices.git
+cd nextjs_best_practices
 
 # Install dependencies
 npm install

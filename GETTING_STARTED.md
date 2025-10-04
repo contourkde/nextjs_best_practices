@@ -9,8 +9,8 @@ Welcome to the Next.js Railway Template! Follow this checklist to get up and run
 - [ ] **Clone or fork the repository**
 
   ```bash
-  git clone https://github.com/yourusername/nextjs-railway-template.git
-  cd nextjs-railway-template
+  git clone https://github.com/contourkde/nextjs_best_practices.git
+  cd nextjs_best_practices
   ```
 
 - [ ] **Install dependencies**
@@ -349,8 +349,8 @@ For experienced developers who want to get started immediately:
 
 ```bash
 # 1. Clone and setup
-git clone https://github.com/yourusername/nextjs-railway-template.git
-cd nextjs-railway-template
+git clone https://github.com/contourkde/nextjs_best_practices.git
+cd nextjs_best_practices
 npm install
 cp .env.example .env
 

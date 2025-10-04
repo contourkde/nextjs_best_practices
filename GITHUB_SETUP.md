@@ -13,21 +13,21 @@ This guide will help you create a GitHub repository for this Next.js Railway Tem
    - Select "New repository"
 
 3. **Configure the repository**:
-   - **Repository name**: `nextjs-railway-template`
+   - **Repository name**: `nextjs_best_practices`
    - **Description**: `Production-ready Next.js template optimized for Railway deployment with Screaming Architecture, TypeScript, and comprehensive documentation`
    - **Visibility**: ✅ **Private** (recommended for templates)
    - **Initialize repository**: ❌ **Do NOT** check any boxes (no README, .gitignore, or license)
    - Click "Create repository"
 
 4. **Copy the repository URL** (you'll need this in Step 2)
-   - Example: `https://github.com/contourkde/nextjs-railway-template.git`
+   - Example: `https://github.com/contourkde/nextjs_best_practices.git`
 
 ### Option B: Via GitHub CLI
 
 If you have GitHub CLI installed:
 
 ```bash
-gh repo create nextjs-railway-template \
+gh repo create nextjs_best_practices \
   --private \
   --description "Production-ready Next.js template optimized for Railway deployment" \
   --source=. \
@@ -44,7 +44,7 @@ gh repo create nextjs-railway-template \
 cd /home/contourkde/Documents/augment-projects/railway/nextjs_template
 
 # Add the remote repository
-git remote add origin https://github.com/contourkde/nextjs-railway-template.git
+git remote add origin https://github.com/contourkde/nextjs_best_practices.git
 
 # Verify the remote was added
 git remote -v
@@ -74,7 +74,7 @@ The code is already pushed! Skip to Step 3.
 5. **Authorize Railway** to access your GitHub account (if not already done)
 
 6. **Select the repository**:
-   - Choose `contourkde/nextjs-railway-template`
+   - Choose `contourkde/nextjs_best_practices`
 
 7. **Configure deployment settings**:
    - **Branch**: `master` (or `main` if you renamed it)
@@ -167,7 +167,7 @@ Now that you have a GitHub repository, update the documentation files with the c
 ```bash
 # Run this command to update all documentation files
 find . -type f \( -name "*.md" -o -name "*.json" \) \
-  -exec sed -i 's|https://github.com/yourusername/nextjs-railway-template|https://github.com/contourkde/nextjs-railway-template|g' {} +
+  -exec sed -i 's|https://github.com/contourkde/nextjs_best_practices|https://github.com/contourkde/nextjs_best_practices|g' {} +
 
 # Commit the changes
 git add .

@@ -1,7 +1,17 @@
 {
-  "name": "nextjs-railway-template",
+  "name": "nextjs_best_practices",
   "version": "1.0.0",
   "description": "Production-ready Next.js template optimized for Railway deployment with Screaming Architecture",
+  "author": "ContourKDE",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/contourkde/nextjs_best_practices.git"
+  },
+  "bugs": {
+    "url": "https://github.com/contourkde/nextjs_best_practices/issues"
+  },
+  "homepage": "https://github.com/contourkde/nextjs_best_practices#readme",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -68,7 +78,6 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/nextjs-railway-template"
+    "url": "https://github.com/contourkde/nextjs_best_practices"
   }
 }
-

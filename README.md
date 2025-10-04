@@ -23,8 +23,8 @@ Click the "Deploy on Railway" button above to create your own instance in second
 
 ```bash
 # Clone the repository
-git clone https://github.com/contourkde/nextjs-railway-template.git
-cd nextjs-railway-template
+git clone https://github.com/contourkde/nextjs_best_practices.git
+cd nextjs_best_practices
 
 # Install dependencies
 npm install
@@ -58,7 +58,7 @@ For complete setup instructions, see [GITHUB_SETUP.md](./GITHUB_SETUP.md).
 ## 📁 Project Structure
 
 ```
-nextjs-railway-template/
+nextjs_best_practices/
 ├── src/
 │   ├── features/           # Business features (Screaming Architecture)
 │   │   ├── health/        # Health check feature

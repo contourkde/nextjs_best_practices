@@ -3,7 +3,7 @@
 Complete directory structure of the Next.js Railway Template.
 
 ```
-nextjs-railway-template/
+nextjs_best_practices/
 │
 ├── .augment/                           # Augment AI Configuration
 │   ├── workspace-rules.md              # AI assistant guidelines for this project
