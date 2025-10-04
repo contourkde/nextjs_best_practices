@@ -515,6 +515,8 @@ railway logs --deployment
 
 If you see "service unavailable" errors or "1/1 replicas never became healthy":
 
+**CRITICAL**: If the build succeeds but health checks fail immediately, the application is not starting at all.
+
 **Problem**: The health check endpoint is not responding within the timeout period. This usually means:
 
 - The application is not starting
@@ -524,17 +526,28 @@ If you see "service unavailable" errors or "1/1 replicas never became healthy":
 
 **Diagnosis Steps**:
 
-1. **Check if the app is starting at all**:
+1. **Check if the app is starting at all** (MOST IMPORTANT):
 
    ```bash
-   # View deployment logs
+   # View FULL deployment logs (including application startup)
    railway logs --deployment
 
+   # If logs are truncated, get more lines
+   railway logs --deployment --lines 500
+
+   # Watch logs in real-time during deployment
+   railway logs --deployment --follow
+
    # Look for:
-   # - "Next.js 14.x.x started" (success)
-   # - Error messages during startup
-   # - Configuration validation errors
+   # ✓ "Next.js 14.x.x started" - App started successfully
+   # ✗ "Configuration validation failed" - Missing NODE_ENV
+   # ✗ "Invalid application configuration" - Zod validation error
+   # ✗ "Error: Cannot find module" - Missing dependency
+   # ✗ No output after "Deploy command: node .next/standalone/server.js" - App crashed immediately
    ```
+
+   **CRITICAL**: If you see NO output after the deploy command, the app is crashing silently.
+   This is almost always due to missing NODE_ENV environment variable.
 
 2. **Verify the PORT configuration**:
 
@@ -575,12 +588,30 @@ If you see "service unavailable" errors or "1/1 replicas never became healthy":
 
 **Common Solutions**:
 
-1. **Ensure NODE_ENV is set**:
+1. **Ensure NODE_ENV is set** (FIX THIS FIRST - 90% of cases):
 
    ```bash
-   # Set in Railway dashboard or via CLI
+   # Check current variables
+   railway variables
+
+   # If NODE_ENV is missing, set it
    railway variables set NODE_ENV=production
+
+   # Verify it's set
+   railway variables | grep NODE_ENV
+
+   # Trigger new deployment
+   railway up
    ```
+
+   **Why this matters**: Your `app.config.ts` uses Zod validation with:
+
+   ```typescript
+   env: z.enum(['development', 'production', 'test']).default('production');
+   ```
+
+   If `NODE_ENV` is undefined or invalid, Zod validation fails and the app crashes immediately
+   with "Configuration validation failed" or "Invalid application configuration".
 
 2. **Increase health check timeout** (if app takes longer to start):
 
@@ -616,7 +647,27 @@ If you see "service unavailable" errors or "1/1 replicas never became healthy":
    - `NEXT_PUBLIC_APP_NAME` (optional, has default)
    - `NEXT_PUBLIC_APP_VERSION` (optional, has default)
 
-5. **Simplify the health check** (temporary debugging):
+5. **Use the startup logging wrapper** (for debugging):
+
+   The template includes a startup wrapper that logs detailed information:
+
+   ```bash
+   # Temporarily update railway.json to use the logging wrapper
+   # Change startCommand to: "node scripts/start-with-logging.js"
+
+   # This will log:
+   # - Node version and platform
+   # - All environment variables
+   # - Validation errors
+   # - Startup errors with full stack traces
+
+   # After identifying the issue, change back to:
+   # "node .next/standalone/server.js"
+   ```
+
+   The logging wrapper will show you exactly why the app is failing to start.
+
+6. **Simplify the health check** (temporary debugging):
 
    If the health check is too complex, create a simpler version:
 
