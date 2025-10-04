@@ -23,7 +23,7 @@ Click the "Deploy on Railway" button above to create your own instance in second
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/nextjs-railway-template.git
+git clone https://github.com/contourkde/nextjs-railway-template.git
 cd nextjs-railway-template
 
 # Install dependencies
@@ -32,6 +32,10 @@ npm install
 # Copy environment variables
 cp .env.example .env
 
+# Edit .env with your configuration
+# NEXT_PUBLIC_APP_NAME=Your App Name
+# NEXT_PUBLIC_APP_VERSION=1.0.0
+
 # Start development server
 npm run dev
 ```
@@ -39,6 +43,17 @@ npm run dev
 > **Note**: The first `npm install` will generate `package-lock.json` which is required for Railway deployment.
 
 Open [http://localhost:3000](http://localhost:3000) to see your application.
+
+### GitHub Repository Setup
+
+If you're setting up this template for the first time:
+
+1. **Create a GitHub repository** (see [GITHUB_SETUP.md](./GITHUB_SETUP.md) for detailed instructions)
+2. **Push the code** to your repository
+3. **Connect Railway** to your GitHub repository for automatic deployments
+4. **Configure environment variables** in Railway dashboard
+
+For complete setup instructions, see [GITHUB_SETUP.md](./GITHUB_SETUP.md).
 
 ## 📁 Project Structure
 

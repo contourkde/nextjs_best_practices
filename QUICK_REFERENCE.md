@@ -61,7 +61,28 @@ railway link                 # Link to existing project
 railway up                   # Deploy
 railway logs                 # View logs
 railway variables            # List environment variables
+railway variables set KEY=value  # Set a variable
 ```
+
+### Environment Variables
+
+```bash
+# Copy example file
+cp .env.example .env
+
+# Required for production
+NODE_ENV=production
+
+# Optional customization
+NEXT_PUBLIC_APP_NAME=Your App Name
+NEXT_PUBLIC_APP_VERSION=1.0.0
+
+# Railway CLI
+railway variables set NEXT_PUBLIC_APP_NAME="My App"
+railway variables            # List all variables
+```
+
+**See [docs/ENVIRONMENT_VARIABLES.md](./docs/ENVIRONMENT_VARIABLES.md) for complete documentation.**
 
 ## 📝 Adding Features
 

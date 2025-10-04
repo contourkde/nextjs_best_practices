@@ -34,19 +34,31 @@ The fastest way to deploy is using the Railway template:
 
 3. **Configure Environment Variables**
 
-   In Railway dashboard, add these variables:
+   In Railway dashboard, go to your service → **Variables** tab and add:
 
-   ```
-   NEXT_PUBLIC_APP_NAME=Your App Name
-   NEXT_PUBLIC_APP_VERSION=1.0.0
+   **Required Variables:**
+
+   ```bash
    NODE_ENV=production
    ```
 
-   Railway automatically provides:
-   - `PORT`
-   - `RAILWAY_ENVIRONMENT`
-   - `RAILWAY_PROJECT_ID`
-   - `RAILWAY_SERVICE_ID`
+   **Recommended Variables (customize these):**
+
+   ```bash
+   NEXT_PUBLIC_APP_NAME=Your App Name
+   NEXT_PUBLIC_APP_VERSION=1.0.0
+   ```
+
+   **Railway Automatically Provides:**
+   - `PORT` - The port your application should listen on
+   - `RAILWAY_ENVIRONMENT` - Environment name (e.g., production, staging)
+   - `RAILWAY_PROJECT_ID` - Unique project identifier
+   - `RAILWAY_SERVICE_ID` - Unique service identifier
+   - `RAILWAY_DEPLOYMENT_ID` - Unique deployment identifier
+   - `RAILWAY_GIT_COMMIT_SHA` - Git commit SHA of deployed code
+   - `RAILWAY_GIT_BRANCH` - Git branch name
+
+   **For a complete guide on environment variables**, see [docs/ENVIRONMENT_VARIABLES.md](./ENVIRONMENT_VARIABLES.md)
 
 4. **Deploy**
 
@@ -65,17 +77,16 @@ The fastest way to deploy is using the Railway template:
 
 ### Railway Configuration
 
-The template includes `railway.json`:
+The template includes `railway.json` configured for optimal Railway deployment:
 
 ```json
 {
   "$schema": "https://railway.app/railway.schema.json",
   "build": {
-    "builder": "NIXPACKS",
     "buildCommand": "npm run build"
   },
   "deploy": {
-    "startCommand": "npm start",
+    "startCommand": "node .next/standalone/server.js",
     "healthcheckPath": "/api/health",
     "healthcheckTimeout": 100,
     "restartPolicyType": "ON_FAILURE",
@@ -83,6 +94,32 @@ The template includes `railway.json`:
   }
 }
 ```
+
+**Key Configuration Details:**
+
+- **Builder**: Railway automatically uses **Railpack** (the modern, recommended builder)
+  - Railpack analyzes your code and generates optimized container images
+  - No need to specify `"builder": "NIXPACKS"` (deprecated)
+  - Faster builds and better optimization than legacy builders
+
+- **Build Command**: `npm run build`
+  - Runs Next.js production build
+  - Generates optimized static and server files
+  - Creates standalone output for Railway
+
+- **Start Command**: `node .next/standalone/server.js`
+  - Uses Next.js standalone output (configured in `next.config.js`)
+  - More efficient than `npm start`
+  - Smaller deployment size
+
+- **Health Check**: `/api/health`
+  - Railway pings this endpoint to verify the service is running
+  - Returns 200 for healthy, 503 for unhealthy
+  - Configured timeout: 100 seconds
+
+- **Restart Policy**: `ON_FAILURE` with 10 max retries
+  - Automatically restarts the service if it crashes
+  - Prevents infinite restart loops
 
 ### Custom Domain
 
