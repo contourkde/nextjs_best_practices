@@ -1,193 +1,227 @@
 # Next.js Railway Template
 
+Production-ready Next.js starter with clean architecture, full TypeScript support, and zero-config Railway deployment.
+
 [![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/template/your-template-id)
 
-A production-ready Next.js template optimized for Railway deployment, featuring Screaming Architecture, TypeScript, and modern best practices.
+---
 
-## Features
+## Why This Template?
 
-- **Railway Optimized** - Pre-configured for seamless Railway deployment
-- **Screaming Architecture** - Feature-based structure that communicates business intent
-- **TypeScript First** - Full type safety with strict configuration
-- **Production Ready** - Security headers, error handling, and monitoring
-- **Developer Experience** - ESLint, Prettier, Husky pre-configured
-- **Modern Stack** - Next.js 14, React 18, Tailwind CSS
+**Most Next.js templates give you a framework. This one gives you a foundation.**
+
+While other templates focus on adding every possible feature, this template focuses on what actually matters for production applications:
+
+- **Clean Architecture** - Code organized by what it does, not by framework conventions
+- **Railway-Native** - Deploys perfectly on Railway without configuration headaches  
+- **Type-Safe Everything** - Runtime validation that matches your TypeScript types
+- **Battle-Tested Patterns** - Proven architecture that scales from MVP to production
+- **Zero Bloat** - Only what you need, nothing you don't
+
+## What You Get
+
+### Architecture That Makes Sense
+
+```
+src/
+├── features/          # Your business logic, organized by capability
+├── core/             # Shared rules and types
+├── infrastructure/   # External services (databases, APIs)
+└── app/              # Next.js routing layer
+```
+
+Your project structure tells you what the app does at a glance. No more hunting through `components/` or `utils/` folders.
+
+### Railway Deployment That Just Works
+
+- Health checks configured correctly
+- Environment variables validated at startup
+- Graceful shutdown handling
+- Production logging built-in
+- No mysterious deployment failures
+
+### Type Safety You Can Trust
+
+```typescript
+// Configuration validated at runtime
+const config = loadAppConfig(); // Throws if invalid
+
+// API responses are type-safe
+const health: HealthCheckResponse = await HealthService.check();
+```
+
+Zod schemas ensure your runtime data matches your TypeScript types. No more `any` types or runtime surprises.
+
+### Developer Experience That Doesn't Get In Your Way
+
+- **ESLint + Prettier** - Configured, not overwhelming
+- **Jest + Testing Library** - Examples included, not mandated
+- **Git Hooks** - Catch issues before they hit CI
+- **VS Code Settings** - Optimized, not opinionated
 
 ## Quick Start
 
-### Deploy to Railway
+### Deploy Now (2 minutes)
 
-Click the "Deploy on Railway" button above to create your own instance in seconds.
+1. Click the Railway button above
+2. Set your app name (optional)
+3. Deploy
 
-### Local Development
+That's it. Your app is live with health checks, monitoring, and automatic deployments.
+
+### Develop Locally (5 minutes)
 
 ```bash
-# Clone the repository
-git clone https://github.com/your-username/nextjs-railway-template.git
-cd nextjs-railway-template
-
-# Install dependencies
+# Clone and install
+git clone <your-repo>
+cd <your-repo>
 npm install
 
-# Copy environment variables
-cp .env.example .env
-
-# Edit .env with your configuration
-# NEXT_PUBLIC_APP_NAME=Your App Name
-# NEXT_PUBLIC_APP_VERSION=1.0.0
-
-# Start development server
+# Start developing
 npm run dev
 ```
 
-> **Note**: The first `npm install` will generate `package-lock.json` which is required for Railway deployment.
+Open [http://localhost:3000](http://localhost:3000) - you're ready to build.
 
-Open [http://localhost:3000](http://localhost:3000) to see your application.
+## What Makes This Different
 
-### GitHub Repository Setup
+### vs. create-next-app
 
-If you're setting up this template for the first time:
+**create-next-app** gives you a blank canvas.
 
-1. **Create a GitHub repository** (see [GITHUB_SETUP.md](./GITHUB_SETUP.md) for detailed instructions)
-2. **Push the code** to your repository
-3. **Connect Railway** to your GitHub repository for automatic deployments
-4. **Configure environment variables** in Railway dashboard
+**This template** gives you:
+- Production-ready architecture
+- Railway deployment configuration
+- Health check endpoints
+- Environment validation
+- Testing setup
+- CI/CD pipeline
 
-For complete setup instructions, see [GITHUB_SETUP.md](./GITHUB_SETUP.md).
+### vs. Feature-Heavy Templates
 
-## Project Structure
+**Most templates** include authentication, databases, payment processing, and everything else.
 
-```text
-nextjs-railway-template/
-├── src/
-│   ├── features/           # Business features (Screaming Architecture)
-│   │   ├── health/        # Health check feature
-│   │   └── home/          # Home page feature
-│   ├── core/              # Core business logic
-│   │   ├── config/        # Configuration management
-│   │   └── types/         # Shared TypeScript types
-│   ├── infrastructure/    # External integrations
-│   │   └── railway/       # Railway-specific utilities
-│   └── app/               # Next.js app directory
-│       ├── api/           # API routes
-│       └── ...            # Pages and layouts
-├── public/                # Static assets
-├── docs/                  # Documentation
-└── config files
-```
+**This template** gives you:
+- Clean foundation to build on
+- Patterns to follow, not features to remove
+- Architecture that scales with your needs
+- Freedom to choose your own tools
 
-## Available Scripts
+### vs. DIY Setup
+
+**Building from scratch** takes days of configuration.
+
+**This template** gives you:
+- Hours of setup compressed into one click
+- Proven patterns from production apps
+- Documentation that explains the why, not just the what
+- Confidence that it works on Railway
+
+## Core Features
+
+### Health Monitoring
 
 ```bash
-npm run dev          # Start development server
-npm run build        # Build for production
-npm start            # Start production server
-npm run lint         # Run ESLint
-npm run type-check   # Run TypeScript type checking
-npm run format       # Format code with Prettier
-npm test             # Run tests
+GET /api/health
 ```
 
-## Configuration
+Returns application health status. Railway uses this to ensure your app is running correctly.
 
-### Environment Variables
+### System Information
 
-Copy `.env.example` to `.env` and configure:
-
-```env
-NEXT_PUBLIC_APP_NAME=Your App Name
-NEXT_PUBLIC_APP_VERSION=1.0.0
-NODE_ENV=production
+```bash
+GET /api/system
 ```
 
-Railway automatically provides these variables:
+Detailed runtime information for debugging and monitoring.
 
-- `PORT` - Application port
-- `RAILWAY_ENVIRONMENT` - Current environment
-- `RAILWAY_PROJECT_ID` - Project identifier
-- `RAILWAY_SERVICE_ID` - Service identifier
+### Environment Validation
 
-### Railway Configuration
+Startup fails fast if configuration is invalid. No more discovering missing environment variables in production.
 
-The template includes `railway.json` for Railway-specific configuration:
+### Graceful Shutdown
 
-```json
-{
-  "build": {
-    "builder": "NIXPACKS"
-  },
-  "deploy": {
-    "healthcheckPath": "/api/health",
-    "restartPolicyType": "ON_FAILURE"
+Handles SIGTERM correctly for zero-downtime deployments on Railway.
+
+## Built With
+
+- **Next.js 14** - React framework with App Router
+- **TypeScript 5.5** - Type safety throughout
+- **Tailwind CSS 3.4** - Utility-first styling
+- **Zod** - Runtime type validation
+- **Jest** - Testing framework
+
+## Documentation
+
+- **[Setup Guide](docs/SETUP.md)** - Detailed setup instructions
+- **[Architecture](docs/ARCHITECTURE.md)** - How and why it's structured this way
+- **[Deployment](docs/DEPLOYMENT.md)** - Railway deployment guide
+- **[Quick Reference](docs/QUICK_REFERENCE.md)** - Common commands and tasks
+
+## Common Tasks
+
+```bash
+# Development
+npm run dev              # Start dev server
+npm run build            # Build for production
+npm start                # Run production build
+
+# Code Quality
+npm run lint             # Check code quality
+npm run format           # Format code
+npm run type-check       # Check TypeScript
+
+# Testing
+npm test                 # Run tests
+npm run test:watch       # Run tests in watch mode
+npm run test:coverage    # Generate coverage report
+```
+
+## Adding Your First Feature
+
+1. **Create feature directory:**
+```bash
+mkdir -p src/features/my-feature/{components,__tests__}
+```
+
+2. **Implement your service:**
+```typescript
+// src/features/my-feature/my-feature.service.ts
+export class MyFeatureService {
+  static async doSomething() {
+    // Your business logic
   }
 }
 ```
 
-## Health Checks
+3. **Create API route:**
+```typescript
+// src/app/api/my-feature/route.ts
+import { MyFeatureService } from '@/features/my-feature/my-feature.service';
 
-The template includes built-in health check endpoints:
-
-- `GET /api/health` - Basic health check (used by Railway)
-- `GET /api/system` - Detailed system information
-
-## Architecture
-
-This template follows Screaming Architecture principles:
-
-- **Features First**: Code is organized by business features, not technical layers
-- **Clear Intent**: Directory structure communicates what the application does
-- **Separation of Concerns**: Core logic, infrastructure, and presentation are separated
-- **Testability**: Each feature is independently testable
-
-See [ARCHITECTURE.md](./docs/ARCHITECTURE.md) for detailed architecture documentation.
-
-## Testing
-
-```bash
-npm test              # Run all tests
-npm run test:watch    # Run tests in watch mode
-npm run test:coverage # Generate coverage report
+export async function GET() {
+  const result = await MyFeatureService.doSomething();
+  return Response.json(result);
+}
 ```
 
-## Deployment
-
-### Railway Deployment
-
-1. Click the "Deploy on Railway" button
-2. Configure environment variables
-3. Deploy automatically on every push to main
-
-### Manual Deployment
-
-```bash
-# Build the application
-npm run build
-
-# Start production server
-npm start
+4. **Write tests:**
+```typescript
+// src/features/my-feature/__tests__/my-feature.service.test.ts
+describe('MyFeatureService', () => {
+  it('should work', () => {
+    // Your tests
+  });
+});
 ```
-
-## Documentation
-
-- [Architecture Guide](./docs/ARCHITECTURE.md)
-- [Contributing Guide](./docs/CONTRIBUTING.md)
-- [Deployment Guide](./docs/DEPLOYMENT.md)
-- [Railway Best Practices](./docs/RAILWAY.md)
-
-## Contributing
-
-Contributions are welcome. Please read the [Contributing Guide](./docs/CONTRIBUTING.md) for details.
 
 ## License
 
-MIT License - see [LICENSE](./LICENSE) for details.
+MIT - Use it for anything, no attribution required.
 
-## Acknowledgments
+## Support
 
-- Built with [Next.js](https://nextjs.org/)
-- Deployed on [Railway](https://railway.app/)
-- Inspired by Clean Architecture and Screaming Architecture principles
+- **Issues**: [GitHub Issues](https://github.com/your-username/your-repo/issues)
+- **Railway**: [Railway Discord](https://discord.gg/railway)
+- **Next.js**: [Next.js Documentation](https://nextjs.org/docs)
 
----
-
-For questions or issues, check the [documentation](./docs/) or open an issue.
