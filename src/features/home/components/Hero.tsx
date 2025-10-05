@@ -16,19 +16,11 @@ export function Hero() {
       </p>
       <div className="flex flex-wrap gap-4 justify-center">
         <Button asChild size="lg">
-          <a href="https://railway.app/template" target="_blank" rel="noopener noreferrer">
+          <a href="https://railway.com/deploy/gJOG0o?referralCode=fvqeo8&utm_medium=integration&utm_source=template&utm_campaign=generic" target="_blank" rel="noopener noreferrer">
             Deploy on Railway
           </a>
         </Button>
-        <Button asChild variant="outline" size="lg">
-          <a
-            href="https://github.com/your-username/nextjs-railway-template"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            View on GitHub
-          </a>
-        </Button>
+        {/* ADD more buttons here */}
       </div>
     </div>
   );

@@ -11,7 +11,7 @@ export function QuickStart() {
           Deploy in 2 minutes or develop locally in 5. No configuration required.
         </p>
 
-        <div className="grid md:grid-cols-2 gap-8 mb-12">
+        {/* <div className="grid md:grid-cols-2 gap-8 mb-12">
           <Card>
             <CardHeader>
               <CardTitle>Deploy Now</CardTitle>
@@ -42,7 +42,7 @@ export function QuickStart() {
               </div>
             </CardContent>
           </Card>
-        </div>
+        </div> */}
 
         <Card>
           <CardHeader>
@@ -61,7 +61,7 @@ export function QuickStart() {
                 </Badge>
                 <div className="bg-muted p-3 rounded border font-mono text-xs">
                   <div>src/features/my-feature/</div>
-                  <div className="ml-4">my-feature.service.ts</div>
+                  <div className="ml-4">my-feature.service.tsx</div>
                 </div>
               </div>
               <div>
@@ -70,9 +70,35 @@ export function QuickStart() {
                 </Badge>
                 <div className="bg-muted p-3 rounded border font-mono text-xs">
                   <div>src/app/api/my-feature/</div>
-                  <div className="ml-4">route.ts</div>
+                  <div className="ml-4">route.tsx</div>
                 </div>
               </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="mt-8">
+          <CardHeader>
+            <CardTitle>Project Folder Structure</CardTitle>
+            <CardDescription>
+              Your project is organized by business capability, not framework conventions. Your code
+              tells you what the app does at a glance.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="bg-muted p-3 rounded border font-mono text-xs">
+              <div>src/</div>
+              <div className="ml-4">app/</div>
+              <div className="ml-4">components/</div>
+              <div className="ml-4">features/</div>
+              <div className="ml-4">core/</div>
+              <div className="ml-4">lib/</div>
+              <div className="ml-4">hooks/</div>
+              <div className="ml-4">types/</div>
+              <div className="ml-4">utils/</div>
+              <div className="ml-4">styles/</div>
+              <div className="ml-4">config/</div>
+              <div className="ml-4">...etc</div>
             </div>
           </CardContent>
         </Card>
