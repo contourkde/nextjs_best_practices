@@ -151,7 +151,9 @@ Handles SIGTERM correctly for zero-downtime deployments on Railway.
 - **Next.js 14** - React framework with App Router
 - **TypeScript 5.5** - Type safety throughout
 - **Tailwind CSS 3.4** - Utility-first styling
+- **shadcn/ui** - High-quality, accessible component library
 - **Zod** - Runtime type validation
+- **React Hook Form** - Performant form validation
 - **Jest** - Testing framework
 
 ## Documentation

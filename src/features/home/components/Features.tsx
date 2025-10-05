@@ -1,4 +1,6 @@
 import React from 'react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
 
 interface Feature {
   title: string;
@@ -12,6 +14,12 @@ const features: Feature[] = [
     title: 'Clean Architecture',
     description:
       'Code organized by business capability, not framework conventions. Your project structure tells you what the app does at a glance.',
+  },
+  {
+    category: 'UI Components',
+    title: 'shadcn/ui Integration',
+    description:
+      'High-quality, accessible components built with Radix UI and Tailwind CSS. Customizable, copy-paste friendly, and production-ready.',
   },
   {
     category: 'Deployment',
@@ -37,12 +45,6 @@ const features: Feature[] = [
     description:
       'Security headers, error handling, logging, and monitoring built-in. Proven architecture that scales from MVP to production.',
   },
-  {
-    category: 'Modern Stack',
-    title: 'Latest Best Practices',
-    description:
-      'Next.js 14 App Router, TypeScript 5.5, Tailwind CSS 3.4. Modern tooling without the configuration headaches.',
-  },
 ];
 
 export function Features() {
@@ -50,24 +52,25 @@ export function Features() {
     <div className="py-16 px-4">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-4xl font-bold text-center mb-4">What You Get</h2>
-        <p className="text-center text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto">
+        <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
           A foundation to build on, not features to remove. Proven patterns from production apps,
           not experimental ideas.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {features.map((feature) => (
-            <div
-              key={feature.title}
-              className="p-6 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-blue-500 dark:hover:border-blue-400 transition-colors"
-            >
-              <div className="text-xs font-semibold text-blue-600 dark:text-blue-400 mb-2 uppercase tracking-wide">
-                {feature.category}
-              </div>
-              <h3 className="text-xl font-semibold mb-3">{feature.title}</h3>
-              <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
-                {feature.description}
-              </p>
-            </div>
+            <Card key={feature.title} className="hover:border-primary transition-colors">
+              <CardHeader>
+                <Badge variant="secondary" className="w-fit mb-2">
+                  {feature.category}
+                </Badge>
+                <CardTitle className="text-xl">{feature.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription className="text-sm leading-relaxed">
+                  {feature.description}
+                </CardDescription>
+              </CardContent>
+            </Card>
           ))}
         </div>
       </div>
