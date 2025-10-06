@@ -64,10 +64,13 @@ cmd = 'node server.js'
 ### **Step-by-Step Explanation**
 
 1. **Build the app**:
+
    ```bash
    npm run build
    ```
+
    Creates:
+
    ```
    .next/
      ├── standalone/
@@ -78,16 +81,21 @@ cmd = 'node server.js'
    ```
 
 2. **Save static files**:
+
    ```bash
    cp -r .next/static /tmp/next-static
    ```
+
    Temporarily save static files (they'll be overwritten in next step)
 
 3. **Copy standalone to root**:
+
    ```bash
    cp -r .next/standalone/* .
    ```
+
    Now `/app/` contains:
+
    ```
    /app/
      ├── server.js  ✅ (copied from .next/standalone/)
@@ -97,15 +105,19 @@ cmd = 'node server.js'
    ```
 
 4. **Restore static files**:
+
    ```bash
    mkdir -p .next && cp -r /tmp/next-static .next/static
    ```
+
    Now `/app/.next/static/` has the built static assets
 
 5. **Copy public folder**:
+
    ```bash
    cp -r public . 2>/dev/null || true
    ```
+
    Copies public assets if they exist
 
 6. **Verify**:
@@ -137,6 +149,7 @@ railway logs --deployment
 ```
 
 **Expected output**:
+
 ```
 === Checking build output ===
 total 24
@@ -175,6 +188,7 @@ railway status
 ```
 
 **Expected**:
+
 ```
 ✓ Deployment: Active
 ✓ Health Check: Passing
@@ -191,6 +205,7 @@ curl https://your-app.railway.app/api/health
 ```
 
 **Expected response**:
+
 ```json
 {
   "status": "healthy",
@@ -218,7 +233,7 @@ Should return the HTML of your Next.js homepage.
 Build Phase:
   npm run build ✅
   Creates .next/standalone/server.js ✅
-  
+
 Deploy Phase:
   Railway looks for /app/server.js ❌
   File not found (it's at /app/.next/standalone/server.js) ❌
@@ -233,7 +248,7 @@ Build Phase:
   Creates .next/standalone/server.js ✅
   cp -r .next/standalone/* . ✅
   Now server.js is at /app/server.js ✅
-  
+
 Deploy Phase:
   Railway looks for /app/server.js ✅
   File found! ✅
@@ -354,5 +369,3 @@ This is what we're doing with `nixpacks.toml`. It's the cleanest solution that f
 ---
 
 **Your Next.js Railway Template will now deploy successfully!** 🚀
-
-
