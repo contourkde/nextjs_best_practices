@@ -1,19 +1,29 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useActionState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { useToast } from '@/hooks/use-toast';
 import { resetPasswordSchema, type ResetPasswordFormData } from '../types/auth.types';
+import { resetPasswordAction } from '../actions';
 
 export function ResetPasswordForm() {
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState(false);
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const { toast } = useToast();
 
+  // Get reset token from URL
+  const token = searchParams.get('token') || '';
+
+  // useActionState for server action integration (React 19)
+  const [state, formAction, isPending] = useActionState(resetPasswordAction, null);
+
+  // React Hook Form for client-side validation
   const {
     register,
     handleSubmit,
@@ -22,31 +32,30 @@ export function ResetPasswordForm() {
     resolver: zodResolver(resetPasswordSchema),
   });
 
-  const onSubmit = async (data: ResetPasswordFormData) => {
-    setIsLoading(true);
-    setError(null);
-    setSuccess(false);
-
-    try {
-      const response = await fetch('/api/auth/reset-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+  // Handle successful password reset
+  useEffect(() => {
+    if (state?.success) {
+      toast({
+        title: 'Success!',
+        description: state.message,
       });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        setError(result.message || 'Password reset failed');
-        return;
-      }
-
-      setSuccess(true);
-    } catch (err) {
-      setError('An unexpected error occurred');
-    } finally {
-      setIsLoading(false);
+      // Redirect to login after 2 seconds
+      setTimeout(() => {
+        router.push('/login');
+      }, 2000);
     }
+  }, [state?.success, state?.message, toast, router]);
+
+  // Client-side validation wrapper for server action
+  const onSubmit = async (data: ResetPasswordFormData) => {
+    // Create FormData for server action
+    const formData = new FormData();
+    formData.append('password', data.password);
+    formData.append('confirmPassword', data.confirmPassword);
+    formData.append('token', token);
+
+    // Submit to server action (isPending is automatically managed by useActionState)
+    formAction(formData);
   };
 
   return (
@@ -57,15 +66,17 @@ export function ResetPasswordForm() {
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          {error && (
+          {/* Server-side error message */}
+          {state && !state.success && (
             <div className="p-3 text-sm text-destructive-foreground bg-destructive/10 border border-destructive rounded-md">
-              {error}
+              {state.message}
             </div>
           )}
 
-          {success && (
-            <div className="p-3 text-sm text-green-700 bg-green-50 border border-green-200 rounded-md">
-              Password reset successful! You can now log in with your new password.
+          {/* Success message shown via toast, but keep inline for accessibility */}
+          {state?.success && (
+            <div className="p-3 text-sm text-green-700 bg-green-50 dark:bg-green-950 dark:text-green-300 border border-green-200 dark:border-green-800 rounded-md">
+              {state.message}
             </div>
           )}
 
@@ -76,10 +87,15 @@ export function ResetPasswordForm() {
               type="password"
               placeholder="••••••••"
               {...register('password')}
-              disabled={isLoading || success}
+              disabled={isPending || state?.success}
             />
+            {/* Client-side validation error */}
             {errors.password && (
               <p className="text-sm text-destructive">{errors.password.message}</p>
+            )}
+            {/* Server-side validation error */}
+            {state?.errors?.password && (
+              <p className="text-sm text-destructive">{state.errors.password[0]}</p>
             )}
           </div>
 
@@ -90,19 +106,23 @@ export function ResetPasswordForm() {
               type="password"
               placeholder="••••••••"
               {...register('confirmPassword')}
-              disabled={isLoading || success}
+              disabled={isPending || state?.success}
             />
+            {/* Client-side validation error */}
             {errors.confirmPassword && (
               <p className="text-sm text-destructive">{errors.confirmPassword.message}</p>
             )}
+            {/* Server-side validation error */}
+            {state?.errors?.confirmPassword && (
+              <p className="text-sm text-destructive">{state.errors.confirmPassword[0]}</p>
+            )}
           </div>
 
-          <Button type="submit" className="w-full" disabled={isLoading || success}>
-            {isLoading ? 'Resetting...' : success ? 'Password Reset' : 'Reset Password'}
+          <Button type="submit" className="w-full" disabled={isPending || state?.success}>
+            {isPending ? 'Resetting...' : state?.success ? 'Password Reset' : 'Reset Password'}
           </Button>
         </form>
       </CardContent>
     </Card>
   );
 }
-

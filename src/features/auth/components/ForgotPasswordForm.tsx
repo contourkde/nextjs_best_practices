@@ -1,52 +1,52 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useActionState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { useToast } from '@/hooks/use-toast';
 import { forgotPasswordSchema, type ForgotPasswordFormData } from '../types/auth.types';
+import { forgotPasswordAction } from '../actions';
 
 export function ForgotPasswordForm() {
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState(false);
+  const { toast } = useToast();
 
+  // useActionState for server action integration (React 19)
+  const [state, formAction, isPending] = useActionState(forgotPasswordAction, null);
+
+  // React Hook Form for client-side validation
   const {
     register,
     handleSubmit,
     formState: { errors },
+    reset,
   } = useForm<ForgotPasswordFormData>({
     resolver: zodResolver(forgotPasswordSchema),
   });
 
-  const onSubmit = async (data: ForgotPasswordFormData) => {
-    setIsLoading(true);
-    setError(null);
-    setSuccess(false);
-
-    try {
-      const response = await fetch('/api/auth/forgot-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+  // Handle successful password reset request
+  useEffect(() => {
+    if (state?.success) {
+      toast({
+        title: 'Success!',
+        description: state.message,
       });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        setError(result.message || 'Request failed');
-        return;
-      }
-
-      setSuccess(true);
-    } catch (err) {
-      setError('An unexpected error occurred');
-    } finally {
-      setIsLoading(false);
+      // Reset form after success
+      reset();
     }
+  }, [state?.success, state?.message, toast, reset]);
+
+  // Client-side validation wrapper for server action
+  const onSubmit = async (data: ForgotPasswordFormData) => {
+    // Create FormData for server action
+    const formData = new FormData();
+    formData.append('email', data.email);
+
+    // Submit to server action (isPending is automatically managed by useActionState)
+    formAction(formData);
   };
 
   return (
@@ -57,15 +57,17 @@ export function ForgotPasswordForm() {
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          {error && (
+          {/* Server-side error message */}
+          {state && !state.success && (
             <div className="p-3 text-sm text-destructive-foreground bg-destructive/10 border border-destructive rounded-md">
-              {error}
+              {state.message}
             </div>
           )}
 
-          {success && (
-            <div className="p-3 text-sm text-green-700 bg-green-50 border border-green-200 rounded-md">
-              Password reset link sent! Check your email.
+          {/* Success message shown via toast, but keep inline for accessibility */}
+          {state?.success && (
+            <div className="p-3 text-sm text-green-700 bg-green-50 dark:bg-green-950 dark:text-green-300 border border-green-200 dark:border-green-800 rounded-md">
+              {state.message}
             </div>
           )}
 
@@ -76,17 +78,21 @@ export function ForgotPasswordForm() {
               type="email"
               placeholder="you@example.com"
               {...register('email')}
-              disabled={isLoading || success}
+              disabled={isPending || state?.success}
             />
+            {/* Client-side validation error */}
             {errors.email && <p className="text-sm text-destructive">{errors.email.message}</p>}
+            {/* Server-side validation error */}
+            {state?.errors?.email && (
+              <p className="text-sm text-destructive">{state.errors.email[0]}</p>
+            )}
           </div>
 
-          <Button type="submit" className="w-full" disabled={isLoading || success}>
-            {isLoading ? 'Sending...' : success ? 'Email Sent' : 'Send Reset Link'}
+          <Button type="submit" className="w-full" disabled={isPending || state?.success}>
+            {isPending ? 'Sending...' : state?.success ? 'Email Sent' : 'Send Reset Link'}
           </Button>
         </form>
       </CardContent>
     </Card>
   );
 }
-
