@@ -11,6 +11,7 @@ The deployment was hanging after the build completed successfully because of a *
 ### **Problem 1: Incorrect Start Command**
 
 **Before (Broken)**:
+
 ```json
 // railway.json
 {
@@ -21,11 +22,13 @@ The deployment was hanging after the build completed successfully because of a *
 ```
 
 The `start-with-logging.js` script was looking for the server at:
+
 ```javascript
 const serverPath = path.join(__dirname, '..', '.next', 'standalone', 'server.js');
 ```
 
 **Why it failed**:
+
 - Railway's Nixpacks automatically handles Next.js standalone builds
 - When Railway builds a Next.js app with `output: 'standalone'`, it:
   1. Runs `npm run build`
@@ -33,6 +36,7 @@ const serverPath = path.join(__dirname, '..', '.next', 'standalone', 'server.js'
   3. Expects `server.js` to be at the root, not in `.next/standalone/`
 
 **After (Fixed)**:
+
 ```json
 // railway.json
 {
@@ -47,6 +51,7 @@ const serverPath = path.join(__dirname, '..', '.next', 'standalone', 'server.js'
 ### **Problem 2: Next.js 15 Standalone Structure Change**
 
 **Next.js 14 Structure**:
+
 ```
 .next/
   └── standalone/
@@ -56,6 +61,7 @@ const serverPath = path.join(__dirname, '..', '.next', 'standalone', 'server.js'
 ```
 
 **Next.js 15 Structure** (same, but Railway handles it differently):
+
 ```
 # After Railway build:
 /app/  (Railway app root)
@@ -67,6 +73,7 @@ const serverPath = path.join(__dirname, '..', '.next', 'standalone', 'server.js'
 ```
 
 Railway automatically:
+
 1. Detects Next.js standalone build
 2. Copies `.next/standalone/*` to `/app/`
 3. Copies `.next/static/` to `/app/.next/static/`
@@ -81,6 +88,7 @@ Railway automatically:
 **File**: `railway.json`
 
 **Change**:
+
 ```diff
 {
   "deploy": {
@@ -116,6 +124,7 @@ const possibleServerPaths = [
 ```
 
 **Why**: This makes the script work in both:
+
 - **Railway environment**: `server.js` is at the root
 - **Local environment**: `server.js` is in `.next/standalone/`
 
@@ -126,6 +135,7 @@ const possibleServerPaths = [
 **File**: `nixpacks.toml`
 
 **Content**:
+
 ```toml
 # Nixpacks configuration for Next.js 15 Railway deployment
 
@@ -146,7 +156,8 @@ cmds = [
 cmd = 'node server.js'
 ```
 
-**Why**: 
+**Why**:
+
 - Explicitly sets Node.js 18 (matches `engines` in package.json)
 - Ensures dev dependencies are installed for build
 - Uses correct start command for Next.js 15 standalone
@@ -158,21 +169,26 @@ cmd = 'node server.js'
 ### **Automatic Detection**
 
 Railway's Nixpacks automatically detects Next.js when it finds:
+
 1. `package.json` with `next` dependency
 2. `next.config.js` with `output: 'standalone'`
 
 ### **Build Process**
 
 1. **Install Phase**:
+
    ```bash
    npm ci --include=dev
    ```
 
 2. **Build Phase**:
+
    ```bash
    npm run build
    ```
+
    This creates:
+
    ```
    .next/
      ├── standalone/
@@ -184,6 +200,7 @@ Railway's Nixpacks automatically detects Next.js when it finds:
 
 3. **Deploy Phase**:
    Railway copies files to app root:
+
    ```bash
    # Conceptually (Railway does this automatically):
    cp -r .next/standalone/* /app/
@@ -244,6 +261,7 @@ railway logs --deployment
 ```
 
 **Expected output**:
+
 ```
 === Next.js Startup Wrapper ===
 Node version: v18.20.8
@@ -286,6 +304,7 @@ curl https://your-app.railway.app/api/health
 ```
 
 **Expected response**:
+
 ```json
 {
   "status": "healthy",
@@ -347,17 +366,20 @@ curl https://your-app.railway.app/api/health
 ### **Issue: Deployment still hanging**
 
 **Check**:
+
 ```bash
 railway logs --deployment
 ```
 
 **Look for**:
+
 - "Standalone server not found" → Build didn't complete
 - "MODULE_NOT_FOUND" → Missing dependency
 - "EADDRINUSE" → Port already in use
 - No logs at all → Start command not running
 
 **Solutions**:
+
 1. Verify `next.config.js` has `output: 'standalone'`
 2. Check build logs for errors
 3. Ensure `railway.json` has correct `startCommand`
@@ -368,16 +390,19 @@ railway logs --deployment
 ### **Issue: Health check failing**
 
 **Check**:
+
 ```bash
 curl https://your-app.railway.app/api/health
 ```
 
 **Common causes**:
+
 1. Server not listening on `0.0.0.0` (only `localhost`)
 2. Health endpoint returning 503
 3. Server crashed after startup
 
 **Solutions**:
+
 1. Verify `HOSTNAME=0.0.0.0` in environment
 2. Check health service implementation
 3. Review server logs for crashes
@@ -389,11 +414,13 @@ curl https://your-app.railway.app/api/health
 **Meaning**: Railway can't connect to your app
 
 **Common causes**:
+
 1. App not listening on correct port
 2. App crashed during startup
 3. Health check timeout
 
 **Solutions**:
+
 1. Verify `PORT` environment variable is set
 2. Check logs for startup errors
 3. Increase `healthcheckTimeout` in `railway.json`
@@ -411,7 +438,7 @@ curl https://your-app.railway.app/api/health
     "buildCommand": "npm run build"
   },
   "deploy": {
-    "startCommand": "node server.js",  // ← Fixed: was "node scripts/start-with-logging.js"
+    "startCommand": "node server.js", // ← Fixed: was "node scripts/start-with-logging.js"
     "healthcheckPath": "/api/health",
     "healthcheckTimeout": 300,
     "restartPolicyType": "ON_FAILURE",
@@ -444,7 +471,7 @@ cmd = 'node server.js'  // ← Must match railway.json
 
 ```javascript
 module.exports = {
-  output: 'standalone',  // ← Required for Railway deployment
+  output: 'standalone', // ← Required for Railway deployment
   // ... other config
 };
 ```
@@ -469,6 +496,7 @@ module.exports = {
 ### **Result**
 
 ✅ **Deployment now works correctly**:
+
 - Build completes successfully
 - Server starts at `/app/server.js`
 - Health checks pass
@@ -477,5 +505,3 @@ module.exports = {
 ---
 
 **Your Next.js Railway Template is now ready for deployment!** 🚀
-
-
