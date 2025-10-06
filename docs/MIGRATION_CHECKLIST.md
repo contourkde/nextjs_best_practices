@@ -7,6 +7,7 @@ This checklist helps you migrate existing API route-based features to the modern
 ## Pre-Migration
 
 ### Understanding
+
 - [ ] Read [Server Actions Guide](./SERVER_ACTIONS_GUIDE.md)
 - [ ] Review [Architecture Update](./ARCHITECTURE_UPDATE.md)
 - [ ] Study existing implementations:
@@ -14,6 +15,7 @@ This checklist helps you migrate existing API route-based features to the modern
   - [ ] `src/features/auth/components/SignupForm.tsx`
 
 ### Environment Setup
+
 - [ ] Ensure dependencies are installed:
   ```bash
   npm install sonner bcryptjs
@@ -32,6 +34,7 @@ This checklist helps you migrate existing API route-based features to the modern
 - [ ] Document the current flow
 
 **Example Analysis:**
+
 ```
 Current Flow:
 1. Client: SignupForm.tsx → fetch('/api/auth/signup')
@@ -54,6 +57,7 @@ Zod Schema: features/auth/types/auth.types.ts (signupSchema)
 - [ ] Export action and types
 
 **Template:**
+
 ```typescript
 'use server';
 
@@ -90,6 +94,7 @@ export async function myAction(
 - [ ] Update loading states to use isPending
 
 **Before:**
+
 ```typescript
 const [isLoading, setIsLoading] = useState(false);
 
@@ -104,6 +109,7 @@ const onSubmit = async (data) => {
 ```
 
 **After:**
+
 ```typescript
 const [isPending, startTransition] = useTransition();
 const [state, formAction] = useFormState(signupAction, null);
@@ -123,6 +129,7 @@ const onSubmit = async (data) => {
 - [ ] Export utilities from lib directory
 
 **Example:**
+
 ```typescript
 // src/features/auth/lib/password.ts
 import bcrypt from 'bcryptjs';
@@ -139,6 +146,7 @@ export async function hashPassword(password: string): Promise<string> {
 - [ ] Ensure clean import paths
 
 **Example:**
+
 ```typescript
 // src/features/auth/actions/index.ts
 export { signupAction, type SignupActionState } from './signup.action';
@@ -148,11 +156,13 @@ export { loginAction, type LoginActionState } from './login.action';
 ### Step 6: Testing
 
 #### Build & Type Check
+
 - [ ] Run `npm run build` - should pass
 - [ ] Run `npm run lint` - should pass
 - [ ] Check for TypeScript errors
 
 #### Manual Testing
+
 - [ ] Test client-side validation (instant feedback)
 - [ ] Test server-side validation (submit invalid data)
 - [ ] Test success flow:
@@ -168,6 +178,7 @@ export { loginAction, type LoginActionState } from './login.action';
   - [ ] Form cannot be double-submitted
 
 #### Edge Cases
+
 - [ ] Test with JavaScript disabled (progressive enhancement)
 - [ ] Test with slow network (loading states)
 - [ ] Test with validation errors
@@ -225,6 +236,7 @@ export { loginAction, type LoginActionState } from './login.action';
 ### Pattern 1: Simple Form Submission
 
 **Before:**
+
 ```typescript
 const response = await fetch('/api/endpoint', {
   method: 'POST',
@@ -233,6 +245,7 @@ const response = await fetch('/api/endpoint', {
 ```
 
 **After:**
+
 ```typescript
 const [state, formAction] = useFormState(myAction, null);
 const formData = new FormData();
@@ -243,6 +256,7 @@ formAction(formData);
 ### Pattern 2: Authentication Flow
 
 **Before:**
+
 ```typescript
 const response = await fetch('/api/auth/login', {
   method: 'POST',
@@ -254,6 +268,7 @@ if (response.ok) {
 ```
 
 **After:**
+
 ```typescript
 const [state, formAction] = useFormState(loginAction, null);
 
@@ -268,6 +283,7 @@ useEffect(() => {
 ### Pattern 3: File Upload
 
 **Before:**
+
 ```typescript
 const formData = new FormData();
 formData.append('file', file);
@@ -278,6 +294,7 @@ await fetch('/api/upload', {
 ```
 
 **After:**
+
 ```typescript
 const [state, formAction] = useFormState(uploadAction, null);
 const formData = new FormData();
@@ -288,21 +305,27 @@ formAction(formData);
 ## Troubleshooting
 
 ### Issue: Build fails with module not found
+
 **Solution:** Ensure all imports are correct and files are in the right location
 
 ### Issue: useActionState not found
+
 **Solution:** Use `useFormState` from `react-dom` (React 18 compatible)
 
 ### Issue: Form doesn't submit
+
 **Solution:** Check FormData creation and ensure field names match
 
 ### Issue: Toast doesn't appear
+
 **Solution:** Verify Toaster is in root layout
 
 ### Issue: Validation errors don't show
+
 **Solution:** Check both client and server error display logic
 
 ### Issue: Redirect doesn't work
+
 **Solution:** Ensure useEffect dependencies are correct
 
 ## Resources
@@ -315,6 +338,7 @@ formAction(formData);
 ## Example Migrations
 
 ### Completed Examples
+
 1. **Signup Flow**: `src/features/auth/actions/signup.action.ts`
 2. **Login Flow**: `src/features/auth/actions/login.action.ts`
 
@@ -340,4 +364,3 @@ Add time for testing and documentation.
 ---
 
 **Remember:** Take it one feature at a time. Don't try to migrate everything at once!
-

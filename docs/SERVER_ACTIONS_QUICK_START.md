@@ -5,6 +5,7 @@
 ### Creating a New Server Action
 
 **1. Define Zod Schema** (`features/[domain]/types/`)
+
 ```typescript
 import { z } from 'zod';
 
@@ -16,6 +17,7 @@ export type MyFormData = z.infer<typeof mySchema>;
 ```
 
 **2. Create Server Action** (`features/[domain]/actions/`)
+
 ```typescript
 'use server';
 
@@ -63,6 +65,7 @@ export async function myAction(
 ```
 
 **3. Create Client Form** (`features/[domain]/components/`)
+
 ```typescript
 'use client';
 
@@ -102,7 +105,7 @@ export function MyForm() {
   const onSubmit = async (data: MyFormData) => {
     const formData = new FormData();
     formData.append('field', data.field);
-    
+
     startTransition(() => {
       formAction(formData);
     });
@@ -113,11 +116,11 @@ export function MyForm() {
       {state && !state.success && (
         <div className="error">{state.message}</div>
       )}
-      
+
       <input {...register('field')} disabled={isPending} />
       {errors.field && <span>{errors.field.message}</span>}
       {state?.errors?.field && <span>{state.errors.field[0]}</span>}
-      
+
       <button type="submit" disabled={isPending}>
         {isPending ? 'Loading...' : 'Submit'}
       </button>
@@ -129,6 +132,7 @@ export function MyForm() {
 ## 📋 Common Patterns
 
 ### Password Hashing
+
 ```typescript
 import { hashPassword, verifyPassword } from '@/features/auth/lib/password';
 
@@ -140,6 +144,7 @@ const isValid = await verifyPassword(password, hashedPassword);
 ```
 
 ### Toast Notifications
+
 ```typescript
 import { useToast } from '@/hooks/use-toast';
 
@@ -160,6 +165,7 @@ toast({
 ```
 
 ### Navigation After Success
+
 ```typescript
 import { useRouter } from 'next/navigation';
 
@@ -174,6 +180,7 @@ useEffect(() => {
 ```
 
 ### Loading States
+
 ```typescript
 const [isPending, startTransition] = useTransition();
 
@@ -187,6 +194,7 @@ const [isPending, startTransition] = useTransition();
 ```
 
 ### Error Display (Client + Server)
+
 ```typescript
 {/* Client-side validation error */}
 {errors.field && (
@@ -207,6 +215,7 @@ const [isPending, startTransition] = useTransition();
 ## 🎯 Best Practices
 
 ### ✅ DO
+
 - Use `'use server'` directive at the top of server actions
 - Validate on both client and server
 - Use the same Zod schema for consistency
@@ -218,6 +227,7 @@ const [isPending, startTransition] = useTransition();
 - Use `_prevState` prefix for unused parameters
 
 ### ❌ DON'T
+
 - Don't skip server-side validation
 - Don't expose sensitive data in responses
 - Don't use `console.log` without eslint-disable
@@ -282,14 +292,18 @@ describe('myAction', () => {
 ## 🚨 Common Issues & Solutions
 
 ### Issue: `useActionState is not exported from 'react'`
+
 **Solution**: Use `useFormState` from `react-dom` (React 18 compatible)
+
 ```typescript
 import { useFormState } from 'react-dom';
 const [state, formAction] = useFormState(myAction, null);
 ```
 
 ### Issue: No pending state with useFormState
+
 **Solution**: Use `useTransition` hook
+
 ```typescript
 import { useTransition } from 'react';
 const [isPending, startTransition] = useTransition();
@@ -300,7 +314,9 @@ startTransition(() => {
 ```
 
 ### Issue: Form doesn't submit
+
 **Solution**: Ensure you're creating FormData correctly
+
 ```typescript
 const formData = new FormData();
 formData.append('field', data.field);
@@ -308,7 +324,9 @@ formAction(formData);
 ```
 
 ### Issue: Toast doesn't show
+
 **Solution**: Ensure Toaster is in root layout
+
 ```typescript
 // app/layout.tsx
 import { Toaster } from '@/components/ui/toaster';
@@ -334,10 +352,10 @@ export default function RootLayout({ children }) {
 ## 🎓 Example: Complete Auth Flow
 
 See the implemented examples:
+
 - `src/features/auth/actions/signup.action.ts`
 - `src/features/auth/actions/login.action.ts`
 - `src/features/auth/components/SignupForm.tsx`
 - `src/features/auth/components/LoginForm.tsx`
 
 These provide production-ready patterns you can follow for your own features.
-

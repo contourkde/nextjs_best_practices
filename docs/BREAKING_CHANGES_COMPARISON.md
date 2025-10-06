@@ -11,6 +11,7 @@ This document shows **exactly what would break** if you upgraded to React 19 / N
 ### Your Current Code (React 18) - WORKS ✅
 
 <augment_code_snippet path="src/features/auth/components/SignupForm.tsx" mode="EXCERPT">
+
 ```typescript
 'use client';
 
@@ -21,17 +22,17 @@ import { useForm } from 'react-hook-form';
 export function SignupForm() {
   const [isPending, startTransition] = useTransition();
   const [state, formAction] = useFormState(signupAction, null);
-  
+
   const onSubmit = (data: SignupFormData) => {
     const formData = new FormData();
     formData.append('email', data.email);
     formData.append('password', data.password);
-    
+
     startTransition(() => {
       formAction(formData); // ← Wrapped in startTransition
     });
   };
-  
+
   return (
     <Button type="submit" disabled={isPending}>
       {isPending ? 'Creating account...' : 'Sign Up'}
@@ -39,6 +40,7 @@ export function SignupForm() {
   );
 }
 ```
+
 </augment_code_snippet>
 
 ---
@@ -55,12 +57,13 @@ import { useForm } from 'react-hook-form';
 export function SignupForm() {
   const [isPending, startTransition] = useTransition();
   const [state, formAction] = useFormState(signupAction, null); // ❌ ERROR!
-  
+
   // ... rest of code
 }
 ```
 
 **Error message**:
+
 ```
 Module '"react-dom"' has no exported member 'useFormState'.
 Did you mean to use 'import useFormState from "react-dom"' instead?
@@ -81,15 +84,15 @@ export function SignupForm() {
   // ✅ useActionState returns isPending as 3rd element
   const [state, formAction, isPending] = useActionState(signupAction, null);
   // No need for useTransition anymore!
-  
+
   const onSubmit = (data: SignupFormData) => {
     const formData = new FormData();
     formData.append('email', data.email);
     formData.append('password', data.password);
-    
+
     formAction(formData); // ✅ No need for startTransition wrapper
   };
-  
+
   return (
     <Button type="submit" disabled={isPending}>
       {isPending ? 'Creating account...' : 'Sign Up'}
@@ -123,6 +126,7 @@ export function SignupForm() {
 ### Caching Behavior
 
 **Next.js 14 (Current)**:
+
 ```typescript
 // fetch() is cached by default
 const data = await fetch('https://api.example.com/data');
@@ -130,6 +134,7 @@ const data = await fetch('https://api.example.com/data');
 ```
 
 **Next.js 15**:
+
 ```typescript
 // fetch() is NOT cached by default
 const data = await fetch('https://api.example.com/data');
@@ -137,7 +142,7 @@ const data = await fetch('https://api.example.com/data');
 
 // To cache, must explicitly specify:
 const data = await fetch('https://api.example.com/data', {
-  cache: 'force-cache'
+  cache: 'force-cache',
 });
 ```
 
@@ -150,6 +155,7 @@ const data = await fetch('https://api.example.com/data', {
 ### Config File Format
 
 **Tailwind 3 (Current)**:
+
 ```typescript
 // tailwind.config.ts
 import type { Config } from 'tailwindcss';
@@ -171,9 +177,10 @@ export default config;
 ```
 
 **Tailwind 4**:
+
 ```css
 /* app/globals.css */
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @config "./tailwind.config.ts"; /* ❌ Different config system */
 
@@ -191,37 +198,44 @@ export default config;
 ### Schema API Changes
 
 **Zod 3 (Current)**:
+
 ```typescript
 import { z } from 'zod';
 
-export const signupSchema = z.object({
-  email: z.string().email('Invalid email address'),
-  password: z.string().min(8, 'Password must be at least 8 characters'),
-  confirmPassword: z.string(),
-}).refine((data) => data.password === data.confirmPassword, {
-  message: "Passwords don't match",
-  path: ['confirmPassword'],
-});
+export const signupSchema = z
+  .object({
+    email: z.string().email('Invalid email address'),
+    password: z.string().min(8, 'Password must be at least 8 characters'),
+    confirmPassword: z.string(),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords don't match",
+    path: ['confirmPassword'],
+  });
 ```
 
 **Zod 4**:
+
 ```typescript
 import { z } from 'zod';
 
 // ❌ API changes (exact changes TBD - Zod 4 still evolving)
-export const signupSchema = z.object({
-  email: z.string().email({ message: 'Invalid email address' }), // Different API
-  password: z.string().min(8, { message: 'Password must be at least 8 characters' }),
-  confirmPassword: z.string(),
-}).superRefine((data, ctx) => { // Different refine API
-  if (data.password !== data.confirmPassword) {
-    ctx.addIssue({
-      code: z.ZodIssueCode.custom,
-      message: "Passwords don't match",
-      path: ['confirmPassword'],
-    });
-  }
-});
+export const signupSchema = z
+  .object({
+    email: z.string().email({ message: 'Invalid email address' }), // Different API
+    password: z.string().min(8, { message: 'Password must be at least 8 characters' }),
+    confirmPassword: z.string(),
+  })
+  .superRefine((data, ctx) => {
+    // Different refine API
+    if (data.password !== data.confirmPassword) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Passwords don't match",
+        path: ['confirmPassword'],
+      });
+    }
+  });
 ```
 
 **Impact**: ❌ **High** - All 5 auth schemas need updates
@@ -233,13 +247,11 @@ export const signupSchema = z.object({
 ### Config File Format
 
 **ESLint 8 (Current)**:
+
 ```json
 // .eslintrc.json
 {
-  "extends": [
-    "next/core-web-vitals",
-    "prettier"
-  ],
+  "extends": ["next/core-web-vitals", "prettier"],
   "rules": {
     "react/no-unescaped-entities": "error"
   }
@@ -247,6 +259,7 @@ export const signupSchema = z.object({
 ```
 
 **ESLint 9**:
+
 ```javascript
 // eslint.config.js (flat config)
 import nextPlugin from 'eslint-config-next';
@@ -257,9 +270,9 @@ export default [
   prettierPlugin,
   {
     rules: {
-      'react/no-unescaped-entities': 'error'
-    }
-  }
+      'react/no-unescaped-entities': 'error',
+    },
+  },
 ];
 ```
 
@@ -269,14 +282,14 @@ export default [
 
 ## 📊 Summary Table
 
-| Change | Files Affected | Lines to Change | Time to Fix | Risk |
-|--------|----------------|-----------------|-------------|------|
-| React 19 `useActionState` | 5 | ~50 | 1-2 hours | 🔴 High |
-| Next.js 15 caching | 0 | 0 | 0 | 🟢 Low |
-| Tailwind 4 config | 1 | ~70 | 2-4 hours | 🔴 High |
-| Zod 4 schemas | 5 | ~100 | 2-3 hours | 🔴 High |
-| ESLint 9 config | 1 | ~30 | 1-2 hours | 🔴 High |
-| **TOTAL** | **12** | **~250** | **6-11 hours** | **🔴 High** |
+| Change                    | Files Affected | Lines to Change | Time to Fix    | Risk        |
+| ------------------------- | -------------- | --------------- | -------------- | ----------- |
+| React 19 `useActionState` | 5              | ~50             | 1-2 hours      | 🔴 High     |
+| Next.js 15 caching        | 0              | 0               | 0              | 🟢 Low      |
+| Tailwind 4 config         | 1              | ~70             | 2-4 hours      | 🔴 High     |
+| Zod 4 schemas             | 5              | ~100            | 2-3 hours      | 🔴 High     |
+| ESLint 9 config           | 1              | ~30             | 1-2 hours      | 🔴 High     |
+| **TOTAL**                 | **12**         | **~250**        | **6-11 hours** | **🔴 High** |
 
 ---
 
@@ -285,18 +298,21 @@ export default [
 ### Ecosystem Maturity
 
 **React 19** (Released Dec 2024):
+
 - ❌ Only 1 month old
 - ❌ Many libraries still catching up
 - ❌ Better-auth primarily targets React 18
 - ❌ Limited production adoption
 
 **Tailwind 4** (Released Jan 2025):
+
 - ❌ Only weeks old
 - ❌ Complete rewrite
 - ❌ Plugin ecosystem not ready
 - ❌ shadcn/ui hasn't migrated yet
 
 **Zod 4** (In development):
+
 - ❌ Still evolving
 - ❌ Breaking changes not finalized
 - ❌ Migration guide incomplete
@@ -306,11 +322,13 @@ export default [
 ### Better-Auth Compatibility
 
 **Current** (Jan 2025):
+
 - ✅ Better-auth works with React 18
 - ❌ Better-auth React 19 support unclear
 - ❌ No official migration guide
 
 **Future** (Q3 2025):
+
 - ✅ Better-auth will support React 19
 - ✅ Migration guide available
 - ✅ Community has tested it
@@ -320,6 +338,7 @@ export default [
 ### Risk vs Reward
 
 **Updating now**:
+
 - ❌ 6-11 hours of work
 - ❌ High risk of breaking changes
 - ❌ Ecosystem not ready
@@ -327,6 +346,7 @@ export default [
 - ✅ Slightly newer APIs
 
 **Waiting until Q3 2025**:
+
 - ✅ Ecosystem mature
 - ✅ Clear migration guides
 - ✅ Better-auth compatible
@@ -358,20 +378,24 @@ export default [
 ## 📅 Recommended Timeline
 
 ### Now (Jan 2025)
-- ✅ Update safe packages (eslint-config-prettier, lint-staged, @typescript-eslint/*)
+
+- ✅ Update safe packages (eslint-config-prettier, lint-staged, @typescript-eslint/\*)
 - ✅ Monitor ecosystem
 
 ### Q2 2025
+
 - ⏳ Watch for better-auth React 19 support
 - ⏳ Monitor Tailwind 4 plugin ecosystem
 - ⏳ Review Zod 4 migration guides
 
 ### Q3 2025
+
 - 🎯 Evaluate React 19 migration
 - 🎯 Check better-auth compatibility
 - 🎯 Review community adoption
 
 ### Q4 2025 or Later
+
 - 🚀 Migrate to React 19 / Next.js 15
 - 🚀 Consider Tailwind 4 (if ecosystem ready)
 - 🚀 Consider Zod 4 (if migration clear)
@@ -383,17 +407,17 @@ export default [
 **Your current setup is production-ready and stable.**
 
 **Updating to React 19 / Next.js 15 / Tailwind 4 / Zod 4 now would**:
+
 - ❌ Take 6-11 hours
 - ❌ Risk breaking your working code
 - ❌ Provide minimal benefit
 - ❌ May require another update when better-auth migrates
 
 **Waiting until Q3 2025 will**:
+
 - ✅ Save time (one migration instead of multiple)
 - ✅ Reduce risk (mature ecosystem)
 - ✅ Ensure better-auth compatibility
 - ✅ Provide clear migration guides
 
 **Don't fix what isn't broken!** 🎉
-
-

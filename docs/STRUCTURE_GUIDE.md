@@ -7,6 +7,7 @@ This project combines **Screaming Architecture** (business-focused organization)
 ## The Two-Layer Approach
 
 ### Layer 1: Routing (`src/app/`)
+
 **Purpose:** Next.js routing - thin wrappers only
 
 ```
@@ -25,6 +26,7 @@ src/app/
 ```
 
 **Rules:**
+
 - ✅ Import components from `features/`
 - ✅ Handle routing and HTTP concerns
 - ❌ No business logic
@@ -32,6 +34,7 @@ src/app/
 - ❌ No state management
 
 ### Layer 2: Features (`src/features/`)
+
 **Purpose:** Business capabilities - where the real code lives
 
 ```
@@ -61,6 +64,7 @@ src/features/
 ```
 
 **Rules:**
+
 - ✅ All business logic here
 - ✅ Self-contained features
 - ✅ Can be tested independently
@@ -70,6 +74,7 @@ src/features/
 ## Example: Login Flow
 
 ### ❌ WRONG (Business logic in app/)
+
 ```typescript
 // src/app/login/page.tsx - DON'T DO THIS
 'use client';
@@ -83,6 +88,7 @@ export default function LoginPage() {
 ```
 
 ### ✅ CORRECT (Thin wrapper in app/, logic in features/)
+
 ```typescript
 // src/app/login/page.tsx - Thin wrapper
 import { LoginForm } from '@/features/auth/components/LoginForm';
@@ -155,31 +161,39 @@ src/
 ## Why This Structure?
 
 ### 1. **Screaming Architecture**
+
 When you look at `src/features/`, you immediately know what the app does:
+
 - Authentication
 - Dashboard
 - Home page
 
 ### 2. **Next.js Compatibility**
+
 `src/app/` follows Next.js conventions for routing, but stays thin.
 
 ### 3. **Testability**
+
 Features are self-contained and can be tested independently.
 
 ### 4. **Maintainability**
+
 Business logic is organized by capability, not by technical layer.
 
 ### 5. **Scalability**
+
 New features are added as new directories in `features/`, not scattered across the codebase.
 
 ## Adding a New Feature
 
 ### Step 1: Create feature directory
+
 ```bash
 mkdir -p src/features/my-feature/{components,services,types,__tests__}
 ```
 
 ### Step 2: Create components and logic
+
 ```typescript
 // src/features/my-feature/components/MyComponent.tsx
 export function MyComponent() {
@@ -200,6 +214,7 @@ export const mySchema = z.object({
 ```
 
 ### Step 3: Create page route (if needed)
+
 ```typescript
 // src/app/my-feature/page.tsx
 import { MyComponent } from '@/features/my-feature/components/MyComponent';
@@ -210,6 +225,7 @@ export default function MyFeaturePage() {
 ```
 
 ### Step 4: Create API route (if needed)
+
 ```typescript
 // src/app/api/my-feature/route.ts
 import { MyFeatureService } from '@/features/my-feature/services/my-feature.service';
@@ -229,6 +245,6 @@ export async function GET() {
 5. **`src/components/ui/`** = Shared UI components (shadcn/ui)
 
 This structure gives you the best of both worlds:
+
 - Next.js App Router for routing
 - Screaming Architecture for business logic organization
-

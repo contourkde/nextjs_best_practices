@@ -11,17 +11,20 @@ This document shows the exact changes made to migrate from React 18's `useFormSt
 ### **Imports Section**
 
 #### Before (React 18)
+
 ```typescript
 import { useEffect, useTransition } from 'react';
 import { useFormState } from 'react-dom';
 ```
 
 #### After (React 19)
+
 ```typescript
 import { useEffect, useActionState } from 'react';
 ```
 
 **Changes**:
+
 - ❌ Removed `useTransition` from `react`
 - ❌ Removed `useFormState` from `react-dom`
 - ✅ Added `useActionState` from `react`
@@ -31,6 +34,7 @@ import { useEffect, useActionState } from 'react';
 ### **Hook Usage**
 
 #### Before (React 18)
+
 ```typescript
 export function SignupForm() {
   const router = useRouter();
@@ -42,6 +46,7 @@ export function SignupForm() {
 ```
 
 #### After (React 19)
+
 ```typescript
 export function SignupForm() {
   const router = useRouter();
@@ -52,6 +57,7 @@ export function SignupForm() {
 ```
 
 **Changes**:
+
 - ❌ Removed `useTransition()` hook
 - ❌ Removed `useFormState()` hook
 - ✅ Added `useActionState()` hook with `isPending` as third element
@@ -61,6 +67,7 @@ export function SignupForm() {
 ### **Form Submission**
 
 #### Before (React 18)
+
 ```typescript
 const onSubmit = async (data: SignupFormData) => {
   const formData = new FormData();
@@ -76,6 +83,7 @@ const onSubmit = async (data: SignupFormData) => {
 ```
 
 #### After (React 19)
+
 ```typescript
 const onSubmit = async (data: SignupFormData) => {
   const formData = new FormData();
@@ -89,6 +97,7 @@ const onSubmit = async (data: SignupFormData) => {
 ```
 
 **Changes**:
+
 - ❌ Removed `startTransition()` wrapper
 - ✅ Direct call to `formAction()`
 - ✅ Simpler, cleaner code
@@ -100,12 +109,14 @@ const onSubmit = async (data: SignupFormData) => {
 ### **Imports Section**
 
 #### Before (React 18)
+
 ```typescript
 import { useEffect, useTransition } from 'react';
 import { useFormState } from 'react-dom';
 ```
 
 #### After (React 19)
+
 ```typescript
 import { useEffect, useActionState } from 'react';
 ```
@@ -115,12 +126,14 @@ import { useEffect, useActionState } from 'react';
 ### **Hook Usage**
 
 #### Before (React 18)
+
 ```typescript
 const [isPending, startTransition] = useTransition();
 const [state, formAction] = useFormState(loginAction, null);
 ```
 
 #### After (React 19)
+
 ```typescript
 const [state, formAction, isPending] = useActionState(loginAction, null);
 ```
@@ -130,6 +143,7 @@ const [state, formAction, isPending] = useActionState(loginAction, null);
 ### **Form Submission**
 
 #### Before (React 18)
+
 ```typescript
 const onSubmit = async (data: LoginFormData) => {
   const formData = new FormData();
@@ -143,6 +157,7 @@ const onSubmit = async (data: LoginFormData) => {
 ```
 
 #### After (React 19)
+
 ```typescript
 const onSubmit = async (data: LoginFormData) => {
   const formData = new FormData();
@@ -160,12 +175,14 @@ const onSubmit = async (data: LoginFormData) => {
 ### **Imports Section**
 
 #### Before (React 18)
+
 ```typescript
 import { useEffect, useTransition } from 'react';
 import { useFormState } from 'react-dom';
 ```
 
 #### After (React 19)
+
 ```typescript
 import { useEffect, useActionState } from 'react';
 ```
@@ -175,6 +192,7 @@ import { useEffect, useActionState } from 'react';
 ### **Hook Usage**
 
 #### Before (React 18)
+
 ```typescript
 const { toast } = useToast();
 const [isPending, startTransition] = useTransition();
@@ -182,6 +200,7 @@ const [state, formAction] = useFormState(forgotPasswordAction, null);
 ```
 
 #### After (React 19)
+
 ```typescript
 const { toast } = useToast();
 const [state, formAction, isPending] = useActionState(forgotPasswordAction, null);
@@ -192,6 +211,7 @@ const [state, formAction, isPending] = useActionState(forgotPasswordAction, null
 ### **Form Submission**
 
 #### Before (React 18)
+
 ```typescript
 const onSubmit = async (data: ForgotPasswordFormData) => {
   const formData = new FormData();
@@ -204,6 +224,7 @@ const onSubmit = async (data: ForgotPasswordFormData) => {
 ```
 
 #### After (React 19)
+
 ```typescript
 const onSubmit = async (data: ForgotPasswordFormData) => {
   const formData = new FormData();
@@ -220,6 +241,7 @@ const onSubmit = async (data: ForgotPasswordFormData) => {
 ### **Imports Section**
 
 #### Before (React 18)
+
 ```typescript
 import { useEffect, useTransition } from 'react';
 import { useFormState } from 'react-dom';
@@ -227,6 +249,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 ```
 
 #### After (React 19)
+
 ```typescript
 import { useEffect, useActionState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -237,6 +260,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 ### **Hook Usage**
 
 #### Before (React 18)
+
 ```typescript
 const router = useRouter();
 const searchParams = useSearchParams();
@@ -249,6 +273,7 @@ const [state, formAction] = useFormState(resetPasswordAction, null);
 ```
 
 #### After (React 19)
+
 ```typescript
 const router = useRouter();
 const searchParams = useSearchParams();
@@ -264,6 +289,7 @@ const [state, formAction, isPending] = useActionState(resetPasswordAction, null)
 ### **Form Submission**
 
 #### Before (React 18)
+
 ```typescript
 const onSubmit = async (data: ResetPasswordFormData) => {
   const formData = new FormData();
@@ -278,6 +304,7 @@ const onSubmit = async (data: ResetPasswordFormData) => {
 ```
 
 #### After (React 19)
+
 ```typescript
 const onSubmit = async (data: ResetPasswordFormData) => {
   const formData = new FormData();
@@ -296,6 +323,7 @@ const onSubmit = async (data: ResetPasswordFormData) => {
 ### **Imports Section**
 
 #### Before (React 18)
+
 ```typescript
 import { useEffect, useTransition } from 'react';
 import { useFormState } from 'react-dom';
@@ -303,6 +331,7 @@ import { useRouter } from 'next/navigation';
 ```
 
 #### After (React 19)
+
 ```typescript
 import { useEffect, useActionState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -313,6 +342,7 @@ import { useRouter } from 'next/navigation';
 ### **Hook Usage**
 
 #### Before (React 18)
+
 ```typescript
 const router = useRouter();
 const { toast } = useToast();
@@ -322,6 +352,7 @@ const [state, formAction] = useFormState(validateEmailAction, null);
 ```
 
 #### After (React 19)
+
 ```typescript
 const router = useRouter();
 const { toast } = useToast();
@@ -334,6 +365,7 @@ const [state, formAction, isPending] = useActionState(validateEmailAction, null)
 ### **Form Submission**
 
 #### Before (React 18)
+
 ```typescript
 const onSubmit = async (data: ValidateEmailFormData) => {
   const formData = new FormData();
@@ -346,6 +378,7 @@ const onSubmit = async (data: ValidateEmailFormData) => {
 ```
 
 #### After (React 19)
+
 ```typescript
 const onSubmit = async (data: ValidateEmailFormData) => {
   const formData = new FormData();
@@ -361,20 +394,21 @@ const onSubmit = async (data: ValidateEmailFormData) => {
 
 ### **Per Component Changes**
 
-| Change Type | Count per Component | Total (5 components) |
-|-------------|---------------------|----------------------|
-| Import lines removed | 2 | 10 |
-| Import lines added | 1 | 5 |
-| Hook declarations removed | 2 | 10 |
-| Hook declarations added | 1 | 5 |
-| Code lines removed from onSubmit | 2 | 10 |
-| **Total lines removed** | **4** | **20** |
+| Change Type                      | Count per Component | Total (5 components) |
+| -------------------------------- | ------------------- | -------------------- |
+| Import lines removed             | 2                   | 10                   |
+| Import lines added               | 1                   | 5                    |
+| Hook declarations removed        | 2                   | 10                   |
+| Hook declarations added          | 1                   | 5                    |
+| Code lines removed from onSubmit | 2                   | 10                   |
+| **Total lines removed**          | **4**               | **20**               |
 
 ---
 
 ### **Pattern Comparison**
 
 #### React 18 Pattern (Old)
+
 ```typescript
 // 1. Import two hooks
 import { useTransition } from 'react';
@@ -391,6 +425,7 @@ startTransition(() => {
 ```
 
 #### React 19 Pattern (New)
+
 ```typescript
 // 1. Import one hook
 import { useActionState } from 'react';
@@ -407,12 +442,14 @@ formAction(formData);
 ## 🎯 Key Takeaways
 
 ### **What Changed**
+
 1. ✅ **One hook instead of two** - `useActionState` replaces `useFormState` + `useTransition`
 2. ✅ **isPending is built-in** - No need for separate `useTransition` hook
 3. ✅ **Direct function calls** - No need for `startTransition` wrapper
 4. ✅ **Cleaner imports** - Import from `react` instead of `react-dom`
 
 ### **What Stayed the Same**
+
 1. ✅ **Server actions unchanged** - No changes to server-side code
 2. ✅ **State structure unchanged** - Same `state` object with `success`, `message`, `errors`
 3. ✅ **Form validation unchanged** - Same client-side and server-side validation
@@ -420,6 +457,7 @@ formAction(formData);
 5. ✅ **Type safety maintained** - Full TypeScript support
 
 ### **Benefits**
+
 1. ✅ **Simpler code** - 20 fewer lines across 5 components
 2. ✅ **Better performance** - Optimized for React 19
 3. ✅ **Future-proof** - Using latest React patterns
@@ -429,5 +467,3 @@ formAction(formData);
 ---
 
 **Migration complete! All 5 auth forms now use React 19's `useActionState` API!** 🎉
-
-

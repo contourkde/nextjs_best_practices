@@ -3,6 +3,7 @@
 ## 🎯 TL;DR - What Should I Do?
 
 **Execute safe updates now**:
+
 ```bash
 ./scripts/safe-update.sh
 ```
@@ -15,12 +16,12 @@
 
 ### ✅ Safe to Update (Low Risk)
 
-| Package | Current | Update To | Risk | Action |
-|---------|---------|-----------|------|--------|
-| `eslint-config-prettier` | 9.1.2 | 10.1.8 | 🟢 Low | ✅ Update now |
-| `lint-staged` | 15.5.2 | 16.2.3 | 🟢 Low | ✅ Update now |
-| `@typescript-eslint/eslint-plugin` | 7.18.0 | 8.45.0 | 🟢 Low | ✅ Update now |
-| `@typescript-eslint/parser` | 7.18.0 | 8.45.0 | 🟢 Low | ✅ Update now |
+| Package                            | Current | Update To | Risk   | Action        |
+| ---------------------------------- | ------- | --------- | ------ | ------------- |
+| `eslint-config-prettier`           | 9.1.2   | 10.1.8    | 🟢 Low | ✅ Update now |
+| `lint-staged`                      | 15.5.2  | 16.2.3    | 🟢 Low | ✅ Update now |
+| `@typescript-eslint/eslint-plugin` | 7.18.0  | 8.45.0    | 🟢 Low | ✅ Update now |
+| `@typescript-eslint/parser`        | 7.18.0  | 8.45.0    | 🟢 Low | ✅ Update now |
 
 **Total**: 4 packages, ~5 minutes to update
 
@@ -28,11 +29,11 @@
 
 ### ⚠️ Moderate Risk (Optional)
 
-| Package | Current | Update To | Risk | Action |
-|---------|---------|-----------|------|--------|
-| `jest` | 29.7.0 | 30.2.0 | 🟡 Medium | ⚠️ Test first |
-| `jest-environment-jsdom` | 29.7.0 | 30.2.0 | 🟡 Medium | ⚠️ Test first |
-| `@types/jest` | 29.5.14 | 30.0.0 | 🟡 Medium | ⚠️ Test first |
+| Package                  | Current | Update To | Risk      | Action        |
+| ------------------------ | ------- | --------- | --------- | ------------- |
+| `jest`                   | 29.7.0  | 30.2.0    | 🟡 Medium | ⚠️ Test first |
+| `jest-environment-jsdom` | 29.7.0  | 30.2.0    | 🟡 Medium | ⚠️ Test first |
+| `@types/jest`            | 29.5.14 | 30.0.0    | 🟡 Medium | ⚠️ Test first |
 
 **Total**: 3 packages, requires testing
 
@@ -40,18 +41,18 @@
 
 ### 🚫 DO NOT Update (High Risk)
 
-| Package | Current | Latest | Why Skip | When to Update |
-|---------|---------|--------|----------|----------------|
-| `react` | 18.3.1 | 19.2.0 | Breaking changes to `useFormState` | Q3 2025+ |
-| `react-dom` | 18.3.1 | 19.2.0 | Required by React 19 | Q3 2025+ |
-| `next` | 14.2.33 | 15.5.4 | Requires React 19 | Q3 2025+ |
-| `tailwindcss` | 3.4.18 | 4.1.14 | Complete rewrite | Q3 2025+ |
-| `zod` | 3.25.76 | 4.1.11 | Breaking API changes | Q3 2025+ |
-| `eslint` | 8.57.1 | 9.37.0 | New flat config format | 2026+ |
-| `@types/node` | 20.19.19 | 24.7.0 | Node 20 LTS until 2026 | 2026+ |
-| `@types/react` | 18.3.25 | 19.2.0 | Required by React 19 | Q3 2025+ |
-| `@types/react-dom` | 18.3.7 | 19.2.0 | Required by React 19 | Q3 2025+ |
-| `eslint-config-next` | 14.2.33 | 15.5.4 | Required by Next.js 15 | Q3 2025+ |
+| Package              | Current  | Latest | Why Skip                           | When to Update |
+| -------------------- | -------- | ------ | ---------------------------------- | -------------- |
+| `react`              | 18.3.1   | 19.2.0 | Breaking changes to `useFormState` | Q3 2025+       |
+| `react-dom`          | 18.3.1   | 19.2.0 | Required by React 19               | Q3 2025+       |
+| `next`               | 14.2.33  | 15.5.4 | Requires React 19                  | Q3 2025+       |
+| `tailwindcss`        | 3.4.18   | 4.1.14 | Complete rewrite                   | Q3 2025+       |
+| `zod`                | 3.25.76  | 4.1.11 | Breaking API changes               | Q3 2025+       |
+| `eslint`             | 8.57.1   | 9.37.0 | New flat config format             | 2026+          |
+| `@types/node`        | 20.19.19 | 24.7.0 | Node 20 LTS until 2026             | 2026+          |
+| `@types/react`       | 18.3.25  | 19.2.0 | Required by React 19               | Q3 2025+       |
+| `@types/react-dom`   | 18.3.7   | 19.2.0 | Required by React 19               | Q3 2025+       |
+| `eslint-config-next` | 14.2.33  | 15.5.4 | Required by Next.js 15             | Q3 2025+       |
 
 **Total**: 10 packages, skip for now
 
@@ -67,6 +68,7 @@
 ```
 
 This script will:
+
 1. ✅ Backup your package files
 2. ✅ Update 4 safe packages
 3. ✅ Run type check, build, lint, and tests
@@ -148,6 +150,7 @@ After running updates, verify:
 ### eslint-config-prettier (9.1.2 → 10.1.8)
 
 **Changes**:
+
 - Added compatibility with more ESLint plugins
 - Improved rule conflict detection
 - Better TypeScript support
@@ -161,6 +164,7 @@ After running updates, verify:
 ### lint-staged (15.5.2 → 16.2.3)
 
 **Changes**:
+
 - Performance improvements
 - Better error handling
 - Updated dependencies
@@ -171,9 +175,10 @@ After running updates, verify:
 
 ---
 
-### @typescript-eslint/* (7.18.0 → 8.45.0)
+### @typescript-eslint/\* (7.18.0 → 8.45.0)
 
 **Changes**:
+
 - Better TypeScript 5.5 support
 - New rules for better type safety
 - Improved performance
@@ -202,11 +207,13 @@ npm install
 ### New ESLint Warnings
 
 **Option 1**: Fix the warnings (recommended)
+
 ```bash
 npm run lint -- --fix
 ```
 
 **Option 2**: Disable specific rules in `.eslintrc.json`
+
 ```json
 {
   "rules": {
@@ -251,6 +258,7 @@ npm install --save-dev \
 ### Stability First
 
 Your project is **production-ready** with:
+
 - ✅ React 18 (stable, mature ecosystem)
 - ✅ Next.js 14 (battle-tested, widely adopted)
 - ✅ Tailwind 3 (mature, extensive plugin ecosystem)
@@ -264,6 +272,7 @@ Your project is **production-ready** with:
 ### Future-Proof
 
 When the ecosystem matures (Q3 2025+):
+
 - ✅ React 19 will be stable
 - ✅ Better-auth will support React 19
 - ✅ Tailwind 4 plugins will be available
@@ -277,6 +286,7 @@ When the ecosystem matures (Q3 2025+):
 ### Safe Updates Now
 
 The 4 packages we're updating:
+
 - ✅ No breaking changes to your code
 - ✅ Better compatibility
 - ✅ Improved performance
@@ -289,11 +299,13 @@ The 4 packages we're updating:
 ## 🎉 Summary
 
 **Do now**:
+
 ```bash
 ./scripts/safe-update.sh
 ```
 
 **Skip for now**:
+
 - React 19
 - Next.js 15
 - Tailwind 4
@@ -317,4 +329,3 @@ The 4 packages we're updating:
 
 **Last updated**: January 2025  
 **Next review**: Q3 2025 (React 19 ecosystem maturity check)
-

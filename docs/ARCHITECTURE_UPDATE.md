@@ -13,6 +13,7 @@ Client Form (fetch) → API Route → Validation → Mock Logic
 ```
 
 **Structure:**
+
 ```
 src/
 ├── app/api/auth/
@@ -33,6 +34,7 @@ Client Form (useActionState) → Server Action → Validation → Business Logic
 ```
 
 **Structure:**
+
 ```
 src/
 ├── features/auth/
@@ -61,6 +63,7 @@ src/
 **After**: All auth business logic consolidated in `features/auth/`
 
 This better aligns with screaming architecture because:
+
 - Features are truly self-contained
 - App router is just a thin presentation layer
 - Business domains are clearly visible
@@ -69,6 +72,7 @@ This better aligns with screaming architecture because:
 ### 2. Next.js 15+ Best Practices
 
 Server Actions are the recommended pattern for:
+
 - Form submissions
 - Data mutations
 - Server-side operations
@@ -76,17 +80,18 @@ Server Actions are the recommended pattern for:
 
 ### 3. Better Developer Experience
 
-| Aspect | API Routes | Server Actions |
-|--------|-----------|----------------|
-| Type Safety | Manual typing | Full TypeScript inference |
-| Code Location | Split across directories | Co-located with features |
-| Client Code | fetch() boilerplate | useActionState hook |
-| Error Handling | Manual response parsing | Structured state |
-| Testing | Requires HTTP mocking | Direct function testing |
+| Aspect         | API Routes               | Server Actions            |
+| -------------- | ------------------------ | ------------------------- |
+| Type Safety    | Manual typing            | Full TypeScript inference |
+| Code Location  | Split across directories | Co-located with features  |
+| Client Code    | fetch() boilerplate      | useActionState hook       |
+| Error Handling | Manual response parsing  | Structured state          |
+| Testing        | Requires HTTP mocking    | Direct function testing   |
 
 ### 4. Better-Auth Preparation
 
 Better-auth uses server-side patterns similar to server actions:
+
 - ✅ Our Zod schemas can be reused
 - ✅ Server action patterns align with better-auth
 - ✅ Easy migration path when ready
@@ -99,6 +104,7 @@ Better-auth uses server-side patterns similar to server actions:
 **Purpose**: Server-side business logic for authentication
 
 **Key Features**:
+
 - `'use server'` directive for server-only execution
 - Zod validation with safeParse
 - Password hashing with bcryptjs
@@ -106,6 +112,7 @@ Better-auth uses server-side patterns similar to server actions:
 - Error handling with user-friendly messages
 
 **Example**: `signup.action.ts`
+
 ```typescript
 'use server';
 
@@ -122,6 +129,7 @@ export async function signupAction(
 **Purpose**: Secure password hashing and verification
 
 **Key Features**:
+
 - bcryptjs for industry-standard hashing
 - Configurable salt rounds
 - Async operations for performance
@@ -132,6 +140,7 @@ export async function signupAction(
 **Purpose**: Client-side validation and UX
 
 **Key Features**:
+
 - `useActionState` for server action integration
 - `react-hook-form` for instant validation
 - Toast notifications for feedback
@@ -143,6 +152,7 @@ export async function signupAction(
 **Purpose**: User feedback for actions
 
 **Implementation**: Shadcn/UI Toaster component
+
 - Success notifications
 - Error messages
 - Customizable styling
@@ -209,6 +219,7 @@ export async function signupAction(
 ### 1. Server-Only Operations
 
 All sensitive operations happen server-side:
+
 - ✅ Password hashing
 - ✅ Database queries
 - ✅ Session creation
@@ -217,6 +228,7 @@ All sensitive operations happen server-side:
 ### 2. Double Validation
 
 Validation happens on both client and server:
+
 - **Client**: Instant feedback, better UX
 - **Server**: Security, can't be bypassed
 
@@ -237,6 +249,7 @@ Forms work even without JavaScript:
 ```
 
 If JavaScript is disabled:
+
 - Form still submits to server action
 - Server validation still runs
 - User gets feedback (though not as smooth)
@@ -272,11 +285,13 @@ describe('SignupForm', () => {
 When ready to integrate better-auth:
 
 ### Step 1: Install Better-Auth
+
 ```bash
 npm install better-auth
 ```
 
 ### Step 2: Configure Better-Auth
+
 ```typescript
 // lib/auth.ts
 import { betterAuth } from 'better-auth';
@@ -287,6 +302,7 @@ export const auth = betterAuth({
 ```
 
 ### Step 3: Replace Server Actions
+
 ```typescript
 // Before
 import { signupAction } from '@/features/auth/actions';
@@ -297,6 +313,7 @@ const [state, formAction] = useActionState(auth.api.signUp, null);
 ```
 
 ### Step 4: Keep Everything Else
+
 - ✅ Zod schemas remain the same
 - ✅ Form components need minimal changes
 - ✅ Client validation patterns stay
@@ -312,10 +329,12 @@ const [state, formAction] = useActionState(auth.api.signUp, null);
 ## Backward Compatibility
 
 The old API routes are still present and can be:
+
 - **Kept**: For backward compatibility with external clients
 - **Removed**: If only used by our forms (recommended)
 
 To remove API routes:
+
 ```bash
 rm -rf src/app/api/auth/signup
 rm -rf src/app/api/auth/login
@@ -324,6 +343,7 @@ rm -rf src/app/api/auth/login
 ## File Changes Summary
 
 ### New Files
+
 - `src/features/auth/actions/signup.action.ts`
 - `src/features/auth/actions/login.action.ts`
 - `src/features/auth/actions/index.ts`
@@ -335,30 +355,35 @@ rm -rf src/app/api/auth/login
 - `docs/ARCHITECTURE_UPDATE.md`
 
 ### Modified Files
+
 - `src/features/auth/components/SignupForm.tsx`
 - `src/features/auth/components/LoginForm.tsx`
 - `src/app/layout.tsx`
 - `package.json` (added sonner, bcryptjs)
 
 ### Deprecated Files (Optional to Remove)
+
 - `src/app/api/auth/signup/route.ts`
 - `src/app/api/auth/login/route.ts`
 
 ## Next Steps
 
 ### Immediate
+
 1. ✅ Test the new signup flow
 2. ✅ Test the new login flow
 3. ✅ Verify toast notifications work
 4. ✅ Check client and server validation
 
 ### Short Term
+
 1. Add database integration (Prisma/Drizzle)
 2. Implement session management
 3. Add email verification flow
 4. Create password reset with server actions
 
 ### Long Term
+
 1. Integrate better-auth
 2. Add OAuth providers
 3. Implement 2FA
@@ -370,4 +395,3 @@ rm -rf src/app/api/auth/login
 - [Architecture Documentation](./ARCHITECTURE.md)
 - [Next.js Server Actions](https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions-and-mutations)
 - [Better Auth](https://www.better-auth.com/)
-

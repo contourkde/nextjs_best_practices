@@ -3,12 +3,14 @@
 ## 📅 When to Migrate
 
 **Wait until**:
+
 - ✅ Better-auth officially supports React 19
 - ✅ React 19 has been stable for 6+ months
 - ✅ Major libraries in your stack support React 19
 - ✅ Next.js 15 has been adopted by major production apps
 
 **Current status** (as of Jan 2025):
+
 - ❌ React 19 released Dec 2024 (too new)
 - ❌ Next.js 15 requires React 19
 - ❌ Ecosystem still catching up
@@ -25,11 +27,13 @@
 #### 1. `useFormState` Location Change
 
 **React 18 (Current)**:
+
 ```typescript
 import { useFormState } from 'react-dom';
 ```
 
 **React 19 (Future)**:
+
 ```typescript
 import { useFormState } from 'react';
 ```
@@ -41,16 +45,19 @@ import { useFormState } from 'react';
 #### 2. `useFormState` Renamed to `useActionState`
 
 **React 18 (Current)**:
+
 ```typescript
 const [state, formAction] = useFormState(signupAction, null);
 ```
 
 **React 19 (Future)**:
+
 ```typescript
 const [state, formAction, isPending] = useActionState(signupAction, null);
 ```
 
 **Changes**:
+
 - ✅ Renamed from `useFormState` to `useActionState`
 - ✅ Returns `isPending` as third element (no need for `useTransition`)
 - ✅ Imported from `react` instead of `react-dom`
@@ -60,6 +67,7 @@ const [state, formAction, isPending] = useActionState(signupAction, null);
 #### 3. Server Actions Improvements
 
 **React 19 adds**:
+
 - ✅ Built-in `isPending` state
 - ✅ Better error boundaries
 - ✅ Improved hydration
@@ -72,10 +80,12 @@ const [state, formAction, isPending] = useActionState(signupAction, null);
 #### 1. Caching Behavior
 
 **Next.js 14 (Current)**:
+
 - `fetch()` cached by default
 - Route handlers cached by default
 
 **Next.js 15 (Future)**:
+
 - `fetch()` NOT cached by default
 - Route handlers NOT cached by default
 - Must explicitly opt-in to caching
@@ -87,6 +97,7 @@ const [state, formAction, isPending] = useActionState(signupAction, null);
 #### 2. Server Actions
 
 **Next.js 15 improvements**:
+
 - ✅ Better error handling
 - ✅ Improved streaming
 - ✅ Better TypeScript inference
@@ -132,6 +143,7 @@ npm install --save-dev @testing-library/react@^16.0.0
 ### Step 2: Update Auth Form Components
 
 **Files to update** (5 total):
+
 1. `src/features/auth/components/SignupForm.tsx`
 2. `src/features/auth/components/LoginForm.tsx`
 3. `src/features/auth/components/ForgotPasswordForm.tsx`
@@ -154,10 +166,10 @@ export function SignupForm() {
   const router = useRouter();
   const { toast } = useToast();
   const [isPending, startTransition] = useTransition();
-  
+
   // useFormState for server action integration
   const [state, formAction] = useFormState(signupAction, null);
-  
+
   // React Hook Form for client-side validation
   const {
     register,
@@ -166,7 +178,7 @@ export function SignupForm() {
   } = useForm<SignupFormData>({
     resolver: zodResolver(signupSchema),
   });
-  
+
   // Handle successful signup
   useEffect(() => {
     if (state?.success) {
@@ -177,18 +189,18 @@ export function SignupForm() {
       router.push('/login');
     }
   }, [state, router, toast]);
-  
+
   const onSubmit = (data: SignupFormData) => {
     const formData = new FormData();
     formData.append('email', data.email);
     formData.append('password', data.password);
     formData.append('confirmPassword', data.confirmPassword);
-    
+
     startTransition(() => {
       formAction(formData);
     });
   };
-  
+
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       {/* Form fields */}
@@ -213,11 +225,11 @@ import { useRouter } from 'next/navigation';
 export function SignupForm() {
   const router = useRouter();
   const { toast } = useToast();
-  
+
   // useActionState for server action integration (React 19)
   const [state, formAction, isPending] = useActionState(signupAction, null);
   // Note: isPending is now returned directly, no need for useTransition!
-  
+
   // React Hook Form for client-side validation
   const {
     register,
@@ -226,7 +238,7 @@ export function SignupForm() {
   } = useForm<SignupFormData>({
     resolver: zodResolver(signupSchema),
   });
-  
+
   // Handle successful signup
   useEffect(() => {
     if (state?.success) {
@@ -237,17 +249,17 @@ export function SignupForm() {
       router.push('/login');
     }
   }, [state, router, toast]);
-  
+
   const onSubmit = (data: SignupFormData) => {
     const formData = new FormData();
     formData.append('email', data.email);
     formData.append('password', data.password);
     formData.append('confirmPassword', data.confirmPassword);
-    
+
     // No need for startTransition, just call formAction
     formAction(formData);
   };
-  
+
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       {/* Form fields */}
@@ -260,6 +272,7 @@ export function SignupForm() {
 ```
 
 **Summary of changes**:
+
 1. ✅ Import `useActionState` from `react` (not `react-dom`)
 2. ✅ Remove `useTransition` import and usage
 3. ✅ Destructure `isPending` from `useActionState` (3rd element)
@@ -317,6 +330,7 @@ npm run dev
 ```
 
 **Manual testing**:
+
 - [ ] Test signup flow
 - [ ] Test login flow
 - [ ] Test forgot password flow
@@ -344,17 +358,20 @@ npm run dev
 ## 🎯 Benefits of React 19 Migration
 
 ### Developer Experience
+
 - ✅ Simpler API (`useActionState` vs `useFormState` + `useTransition`)
 - ✅ Built-in `isPending` state
 - ✅ Better TypeScript inference
 - ✅ Improved error handling
 
 ### Performance
+
 - ✅ Better hydration
 - ✅ Improved streaming
 - ✅ Faster server actions
 
 ### Features
+
 - ✅ `useOptimistic` improvements
 - ✅ Better error boundaries
 - ✅ Improved Suspense
@@ -366,6 +383,7 @@ npm run dev
 ### 1. Third-Party Libraries
 
 **Check compatibility**:
+
 - `react-hook-form` - Should work (uses React 18 APIs)
 - `@hookform/resolvers` - Should work
 - `sonner` - Check for React 19 support
@@ -378,6 +396,7 @@ npm run dev
 ### 2. Better-Auth Integration
 
 **When you add better-auth**:
+
 - Check if better-auth supports React 19
 - Review better-auth migration guide
 - Test all auth flows after integration
@@ -407,5 +426,3 @@ npm run dev
 **But wait until**: Q3 2025 or when better-auth supports React 19.
 
 **Your current setup is production-ready** - no rush to migrate! 🚀
-
-

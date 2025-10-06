@@ -51,7 +51,8 @@ Free Commercial Use on Railway.com: The license explicitly grants this right (Se
 
 > "You may use, copy, publish, distribute, and modify the Work for commercial purposes IF AND ONLY IF the resulting software product or service is exclusively deployed and running on the Railway.com cloud hosting platform."
 
-**Impact**: 
+**Impact**:
+
 - Prevents users from deploying on AWS, Vercel, Google Cloud, etc.
 - Requires separate commercial license for non-Railway deployments
 - Contradicts the open-source nature of a template project
@@ -94,22 +95,22 @@ Copyright: (c) 2024-present Next.js Railway Template Contributors
 Source Code: https://github.com/contourkde/nextjs_best_practices
 
 1. Permitted Use
-The Work, including the Source Code, may be used, copied, published, 
+The Work, including the Source Code, may be used, copied, published,
 distributed, and modified, subject to the terms of this License, provided that:
 
-A. Non-Commercial or Personal Use: You may use the Work for non-commercial 
-purposes, personal development, internal testing, and evaluation at any time, 
+A. Non-Commercial or Personal Use: You may use the Work for non-commercial
+purposes, personal development, internal testing, and evaluation at any time,
 anywhere.
 
-B. Permitted Commercial Use (The "Railway.com Exemption"): You may use, copy, 
-publish, distribute, and modify the Work for commercial purposes IF AND ONLY IF 
-the resulting software product or service is exclusively deployed and running on 
+B. Permitted Commercial Use (The "Railway.com Exemption"): You may use, copy,
+publish, distribute, and modify the Work for commercial purposes IF AND ONLY IF
+the resulting software product or service is exclusively deployed and running on
 the Railway.com cloud hosting platform.
 
 2. Specific Use Limitation
-The Work may NOT be used for commercial purposes (including internal production 
-deployment, offering as a service, or distribution for value) IF the resulting 
-software product or service is deployed on any cloud platform or infrastructure 
+The Work may NOT be used for commercial purposes (including internal production
+deployment, offering as a service, or distribution for value) IF the resulting
+software product or service is deployed on any cloud platform or infrastructure
 other than Railway.com.
 ...
 ```
@@ -156,17 +157,17 @@ SOFTWARE.
 
 ## 📊 Comparison Table
 
-| Aspect | Before (BSL 1.1) | After (MIT with Attribution) |
-|--------|------------------|------------------------------|
-| **License Type** | Custom BSL 1.1 | Standard MIT |
-| **Copyright Year** | 2024 | 2025 |
-| **Copyright Holder** | "Next.js Railway Template Contributors" | "ContourKDE and Next.js Railway Template Contributors" |
-| **Commercial Use** | Restricted to Railway.com only | Unrestricted (any platform) |
-| **Attribution** | Required with link | Required for public projects |
-| **Deployment Restrictions** | Railway.com only for commercial | No restrictions |
-| **License Clarity** | Confusing with summary section | Clear and standard |
-| **Open Source Compatible** | No (restrictive) | Yes (permissive) |
-| **Length** | 49 lines | 32 lines |
+| Aspect                      | Before (BSL 1.1)                        | After (MIT with Attribution)                           |
+| --------------------------- | --------------------------------------- | ------------------------------------------------------ |
+| **License Type**            | Custom BSL 1.1                          | Standard MIT                                           |
+| **Copyright Year**          | 2024                                    | 2025                                                   |
+| **Copyright Holder**        | "Next.js Railway Template Contributors" | "ContourKDE and Next.js Railway Template Contributors" |
+| **Commercial Use**          | Restricted to Railway.com only          | Unrestricted (any platform)                            |
+| **Attribution**             | Required with link                      | Required for public projects                           |
+| **Deployment Restrictions** | Railway.com only for commercial         | No restrictions                                        |
+| **License Clarity**         | Confusing with summary section          | Clear and standard                                     |
+| **Open Source Compatible**  | No (restrictive)                        | Yes (permissive)                                       |
+| **Length**                  | 49 lines                                | 32 lines                                               |
 
 ---
 
@@ -194,6 +195,7 @@ SOFTWARE.
 ✅ **After**: Clear, specific attribution requirements with examples
 
 **Attribution options**:
+
 - Footer notice: "Powered by Next.js Railway Template"
 - README link to original repository
 - "About" or "Credits" section mention
@@ -206,6 +208,7 @@ SOFTWARE.
 ✅ **After**: Standard MIT license format recognized by GitHub, npm, and legal tools
 
 **Why this matters**: Standard licenses are:
+
 - Easier to understand
 - Recognized by automated tools
 - Legally vetted and tested
@@ -295,6 +298,7 @@ Consider adding a section to the README showing how users should provide attribu
 This project is licensed under the MIT License with Attribution.
 
 If you use this template in a publicly accessible project, please provide attribution by:
+
 - Adding "Powered by Next.js Railway Template" to your footer
 - Linking to https://github.com/contourkde/nextjs_best_practices in your README
 - Mentioning the template in your "About" or "Credits" section
@@ -370,5 +374,3 @@ The LICENSE has been updated from a restrictive custom BSL 1.1 to a permissive M
 7. ✅ **Maintains credit** to original creators through attribution
 
 **The template is now truly open source and can be used freely on any platform!** 🚀
-
-

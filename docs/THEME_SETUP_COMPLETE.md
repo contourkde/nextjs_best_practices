@@ -30,6 +30,7 @@ export function ThemeProvider({ children, ...props }: ThemeProviderProps) {
 ```
 
 **Features**:
+
 - ✅ Persists theme choice in localStorage
 - ✅ Prevents flash of unstyled content
 - ✅ Supports system preference detection
@@ -55,6 +56,7 @@ export function ThemeToggle() {
 ```
 
 **Features**:
+
 - ✅ Animated sun/moon icons
 - ✅ Smooth transitions
 - ✅ Accessible (screen reader support)
@@ -67,6 +69,7 @@ export function ThemeToggle() {
 **Purpose**: Sticky header with navigation and theme toggle
 
 **Features**:
+
 - ✅ Sticky positioning
 - ✅ Backdrop blur effect
 - ✅ Navigation links (Features, Demo, Quick Start)
@@ -79,6 +82,7 @@ export function ThemeToggle() {
 ### 4. Updated Layout (`src/app/layout.tsx`)
 
 **Changes**:
+
 ```typescript
 // BEFORE
 <html lang="en">
@@ -100,6 +104,7 @@ export function ThemeToggle() {
 ```
 
 **Features**:
+
 - ✅ `suppressHydrationWarning` - Prevents theme hydration warnings
 - ✅ `defaultTheme="light"` - Starts in light mode
 - ✅ `enableSystem` - Respects system preference
@@ -110,6 +115,7 @@ export function ThemeToggle() {
 ### 5. Enhanced Hero Component
 
 **Changes**:
+
 ```typescript
 // BEFORE
 <div className="absolute inset-0 -z-10 bg-gradient-to-b from-primary/5 via-background to-background" />
@@ -126,6 +132,7 @@ export function ThemeToggle() {
 ### 6. Updated Homepage (`src/app/page.tsx`)
 
 **Changes**:
+
 - ✅ Added `<Header />` component
 - ✅ Added section IDs for smooth scrolling (`#features`, `#demo`, `#quickstart`)
 - ✅ Wrapped sections in semantic HTML
@@ -146,23 +153,23 @@ npm install next-themes
 
 ### Light Mode
 
-| Element | Color | Preview |
-|---------|-------|---------|
-| **Primary** | `oklch(0.7686 0.1647 70.0804)` | 🟠 Warm amber/orange |
-| **Background** | `oklch(1.0000 0 0)` | ⚪ Pure white |
-| **Foreground** | `oklch(0.2686 0 0)` | ⚫ Dark gray |
-| **Accent** | `oklch(0.9869 0.0214 95.2774)` | 🟡 Light yellow |
-| **Muted** | `oklch(0.9846 0.0017 247.8389)` | ⚪ Very light gray |
+| Element        | Color                           | Preview              |
+| -------------- | ------------------------------- | -------------------- |
+| **Primary**    | `oklch(0.7686 0.1647 70.0804)`  | 🟠 Warm amber/orange |
+| **Background** | `oklch(1.0000 0 0)`             | ⚪ Pure white        |
+| **Foreground** | `oklch(0.2686 0 0)`             | ⚫ Dark gray         |
+| **Accent**     | `oklch(0.9869 0.0214 95.2774)`  | 🟡 Light yellow      |
+| **Muted**      | `oklch(0.9846 0.0017 247.8389)` | ⚪ Very light gray   |
 
 ### Dark Mode
 
-| Element | Color | Preview |
-|---------|-------|---------|
-| **Primary** | `oklch(0.7686 0.1647 70.0804)` | 🟠 Warm amber/orange (same) |
-| **Background** | `oklch(0.2046 0 0)` | ⚫ Dark gray |
-| **Foreground** | `oklch(0.9219 0 0)` | ⚪ Light gray |
-| **Accent** | `oklch(0.4732 0.1247 46.2007)` | 🟠 Dark amber |
-| **Muted** | `oklch(0.2393 0 0)` | ⚫ Darker gray |
+| Element        | Color                          | Preview                     |
+| -------------- | ------------------------------ | --------------------------- |
+| **Primary**    | `oklch(0.7686 0.1647 70.0804)` | 🟠 Warm amber/orange (same) |
+| **Background** | `oklch(0.2046 0 0)`            | ⚫ Dark gray                |
+| **Foreground** | `oklch(0.9219 0 0)`            | ⚪ Light gray               |
+| **Accent**     | `oklch(0.4732 0.1247 46.2007)` | 🟠 Dark amber               |
+| **Muted**      | `oklch(0.2393 0 0)`            | ⚫ Darker gray              |
 
 ---
 
@@ -171,11 +178,13 @@ npm install next-themes
 ### View the Theme
 
 1. **Start the development server**:
+
    ```bash
    npm run dev
    ```
 
 2. **Open your browser**:
+
    ```
    http://localhost:3000
    ```
@@ -194,6 +203,7 @@ npm install next-themes
 ### Where to See Amber Colors
 
 **Homepage**:
+
 - ✅ **Hero gradient** - Amber gradient background
 - ✅ **Heading gradient** - "Next.js Railway Template" uses amber
 - ✅ **Primary buttons** - "Deploy on Railway" button is amber
@@ -201,11 +211,13 @@ npm install next-themes
 - ✅ **Links** - Hover over links to see amber highlight
 
 **Auth Pages**:
+
 - ✅ **Buttons** - All primary buttons use amber
 - ✅ **Focus rings** - Input focus uses amber
 - ✅ **Links** - "Sign up" and "Forgot password" links
 
 **Dashboard**:
+
 - ✅ **Sidebar** - Active items use amber
 - ✅ **Charts** - Chart colors use amber palette
 
@@ -219,6 +231,7 @@ The theme toggle button appears in:
 2. ✅ **All pages** - Consistent across the app
 
 **To add to other pages**:
+
 ```typescript
 import { ThemeToggle } from '@/components/theme-toggle';
 
@@ -255,7 +268,7 @@ import { ThemeToggle } from '@/components/theme-toggle';
 :root {
   /* Make amber more vibrant */
   --primary: oklch(0.8 0.2 70); /* Brighter, more saturated */
-  
+
   /* Make amber more subtle */
   --primary: oklch(0.7 0.1 70); /* Darker, less saturated */
 }
@@ -284,6 +297,7 @@ import { ThemeToggle } from '@/components/theme-toggle';
 **Problem**: Still seeing black and white
 
 **Solutions**:
+
 1. ✅ **Clear browser cache**: `Ctrl+Shift+R` or `Cmd+Shift+R`
 2. ✅ **Hard refresh**: Close browser, reopen
 3. ✅ **Check console**: Look for errors in browser DevTools
@@ -296,6 +310,7 @@ import { ThemeToggle } from '@/components/theme-toggle';
 **Problem**: Button doesn't change theme
 
 **Solutions**:
+
 1. ✅ **Check localStorage**: Open DevTools → Application → Local Storage → Check for `theme` key
 2. ✅ **Clear localStorage**: `localStorage.clear()` in console
 3. ✅ **Check HTML class**: Inspect `<html>` tag, should have `class="light"` or `class="dark"`
@@ -307,6 +322,7 @@ import { ThemeToggle } from '@/components/theme-toggle';
 **Problem**: Colors don't match expected amber
 
 **Solutions**:
+
 1. ✅ **Check dark mode**: Toggle theme to see if it's a dark mode issue
 2. ✅ **Check globals.css**: Verify amber colors are defined
 3. ✅ **Check browser support**: oklch() requires modern browsers (Chrome 111+, Firefox 113+, Safari 16.4+)
@@ -317,13 +333,13 @@ import { ThemeToggle } from '@/components/theme-toggle';
 
 ### oklch() Color Space
 
-| Browser | Version | Support |
-|---------|---------|---------|
-| Chrome | 111+ | ✅ Full support |
-| Edge | 111+ | ✅ Full support |
-| Firefox | 113+ | ✅ Full support |
-| Safari | 16.4+ | ✅ Full support |
-| Opera | 97+ | ✅ Full support |
+| Browser | Version | Support         |
+| ------- | ------- | --------------- |
+| Chrome  | 111+    | ✅ Full support |
+| Edge    | 111+    | ✅ Full support |
+| Firefox | 113+    | ✅ Full support |
+| Safari  | 16.4+   | ✅ Full support |
+| Opera   | 97+     | ✅ Full support |
 
 **Fallback**: Modern browsers only. For older browsers, consider converting to `hsl()`.
 
@@ -371,5 +387,3 @@ Click sun/moon icon in top-right
 **Your Amber theme is now fully functional!** 🎨✨
 
 **Clear your browser cache and enjoy the warm amber colors!** 🟠
-
-

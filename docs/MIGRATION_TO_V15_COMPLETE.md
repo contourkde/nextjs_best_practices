@@ -4,15 +4,15 @@
 
 You successfully upgraded from:
 
-| Package | From | To | Status |
-|---------|------|-----|--------|
-| **Next.js** | 14.2.33 | 15.5.4 | ✅ Complete |
-| **React** | 18.3.1 | 19.2.0 | ✅ Complete |
-| **React DOM** | 18.3.1 | 19.2.0 | ✅ Complete |
-| **Tailwind CSS** | 3.4.18 | 4.1.14 | ✅ Complete |
-| **Zod** | 3.25.76 | 4.1.11 | ✅ Complete |
-| **ESLint** | 8.57.1 | 9.37.0 | ✅ Complete |
-| **TypeScript** | 5.5.0 | 5.9.3 | ✅ Complete |
+| Package          | From    | To     | Status      |
+| ---------------- | ------- | ------ | ----------- |
+| **Next.js**      | 14.2.33 | 15.5.4 | ✅ Complete |
+| **React**        | 18.3.1  | 19.2.0 | ✅ Complete |
+| **React DOM**    | 18.3.1  | 19.2.0 | ✅ Complete |
+| **Tailwind CSS** | 3.4.18  | 4.1.14 | ✅ Complete |
+| **Zod**          | 3.25.76 | 4.1.11 | ✅ Complete |
+| **ESLint**       | 8.57.1  | 9.37.0 | ✅ Complete |
+| **TypeScript**   | 5.5.0   | 5.9.3  | ✅ Complete |
 
 ---
 
@@ -23,6 +23,7 @@ You successfully upgraded from:
 **File**: `next.config.js`
 
 **Change**:
+
 ```javascript
 // BEFORE (Next.js 14)
 const nextConfig = {
@@ -48,6 +49,7 @@ const nextConfig = {
 **File**: `postcss.config.js`
 
 **Change**:
+
 ```javascript
 // BEFORE (Tailwind v3)
 module.exports = {
@@ -75,6 +77,7 @@ module.exports = {
 **File**: `src/app/globals.css`
 
 **Change**:
+
 ```css
 /* BEFORE (Tailwind v3) */
 @tailwind base;
@@ -103,6 +106,7 @@ module.exports = {
 **File**: `tailwind.config.ts`
 
 **Change**:
+
 ```typescript
 // BEFORE (Tailwind v3) - 76 lines of config
 const config: Config = {
@@ -125,6 +129,7 @@ export default {};
 **File**: `src/core/config/app.config.ts`
 
 **Change**:
+
 ```typescript
 // BEFORE (Zod v3)
 catch (error) {
@@ -150,16 +155,19 @@ catch (error) {
 **File**: `src/hooks/use-toast.ts`
 
 **Change**:
+
 ```typescript
 // BEFORE
-const actionTypes = { // ❌ Error: only used as type
-  ADD_TOAST: "ADD_TOAST",
+const actionTypes = {
+  // ❌ Error: only used as type
+  ADD_TOAST: 'ADD_TOAST',
   // ...
 } as const;
 
 // AFTER
-const _actionTypes = { // ✅ Prefixed with _ to indicate type-only usage
-  ADD_TOAST: "ADD_TOAST",
+const _actionTypes = {
+  // ✅ Prefixed with _ to indicate type-only usage
+  ADD_TOAST: 'ADD_TOAST',
   // ...
 } as const;
 ```
@@ -201,6 +209,7 @@ const onSubmit = (data) => {
 ```
 
 **Files to update** (5 total):
+
 1. `src/features/auth/components/SignupForm.tsx`
 2. `src/features/auth/components/LoginForm.tsx`
 3. `src/features/auth/components/ForgotPasswordForm.tsx`
@@ -239,6 +248,7 @@ npm install -D @tailwindcss/postcss
 The Amber Minimal theme is still functional with Tailwind v4. The color definitions are in `src/app/globals.css` using CSS custom properties.
 
 **To verify**:
+
 ```bash
 npm run dev
 # Open http://localhost:3000
@@ -251,16 +261,19 @@ npm run dev
 ## 📁 Files Modified
 
 ### Configuration Files
+
 - ✅ `next.config.js` - Removed `swcMinify`
 - ✅ `postcss.config.js` - Updated to `@tailwindcss/postcss`
 - ✅ `tailwind.config.ts` - Simplified for v4
 - ✅ `src/app/globals.css` - Added `@theme` directive
 
 ### Source Files
+
 - ✅ `src/core/config/app.config.ts` - Updated Zod error handling
 - ✅ `src/hooks/use-toast.ts` - Fixed ESLint unused vars
 
 ### Documentation
+
 - ✅ `docs/MIGRATION_TO_V15_COMPLETE.md` - This document
 
 ---
@@ -303,6 +316,7 @@ npm run dev
 ### Next.js 15
 
 **Major changes**:
+
 - ✅ SWC minification is now default (removed `swcMinify` option)
 - ✅ Improved caching behavior (fetch not cached by default)
 - ✅ Better server actions support
@@ -315,6 +329,7 @@ npm run dev
 ### React 19
 
 **Major changes**:
+
 - ✅ `useActionState` replaces `useFormState`
 - ✅ Built-in `isPending` state
 - ✅ Better error boundaries
@@ -327,12 +342,14 @@ npm run dev
 ### Tailwind CSS 4
 
 **Major changes**:
+
 - ✅ CSS-based configuration (`@theme` directive)
 - ✅ New PostCSS plugin (`@tailwindcss/postcss`)
 - ✅ Improved performance
 - ✅ Better dark mode support
 
-**Breaking changes fixed**: 
+**Breaking changes fixed**:
+
 - Updated PostCSS config
 - Migrated to CSS-based configuration
 - Simplified `tailwind.config.ts`
@@ -342,6 +359,7 @@ npm run dev
 ### Zod 4
 
 **Major changes**:
+
 - ✅ `errors` renamed to `issues`
 - ✅ Improved error messages
 - ✅ Better TypeScript inference
@@ -353,6 +371,7 @@ npm run dev
 ### ESLint 9
 
 **Major changes**:
+
 - ✅ Flat config format (optional, not required)
 - ✅ Stricter unused vars rule
 - ✅ Better plugin system
@@ -364,12 +383,14 @@ npm run dev
 ## 📊 Bundle Size Impact
 
 ### Before (Next.js 14 + React 18 + Tailwind 3)
+
 ```
 First Load JS shared by all: 87.3 kB
 Homepage: 96.1 kB
 ```
 
 ### After (Next.js 15 + React 19 + Tailwind 4)
+
 ```
 First Load JS shared by all: 102 kB (+14.7 kB)
 Homepage: 118 kB (+21.9 kB)
@@ -473,5 +494,3 @@ Ctrl+Shift+R (Windows) or Cmd+Shift+R (Mac)
 **Congratulations! You're now on the latest versions!** 🎉
 
 **Your Next.js Railway Template is production-ready with Next.js 15, React 19, and Tailwind CSS 4!** 🚀
-
-

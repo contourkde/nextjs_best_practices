@@ -51,6 +51,7 @@ export type SignupFormData = z.infer<typeof signupSchema>;
 ```
 
 **Key Points**:
+
 - Single source of truth for validation
 - Used by both client and server
 - TypeScript types inferred from schema
@@ -119,6 +120,7 @@ export async function signupAction(
 ```
 
 **Key Points**:
+
 - `'use server'` directive at the top
 - Accepts `FormData` from client
 - Validates with Zod schema
@@ -185,6 +187,7 @@ export function SignupForm() {
 ```
 
 **Key Points**:
+
 - `'use client'` directive for client components
 - `useActionState` connects to server action
 - `react-hook-form` provides instant client validation
@@ -359,4 +362,3 @@ const [state, formAction] = useActionState(auth.api.signUp, null);
 - [React useActionState Hook](https://react.dev/reference/react/useActionState)
 - [Better Auth Documentation](https://www.better-auth.com/)
 - [Zod Validation](https://zod.dev/)
-

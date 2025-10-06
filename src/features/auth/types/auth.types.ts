@@ -67,4 +67,3 @@ export interface AuthError {
   message: string;
   errors?: Record<string, string[]>;
 }
-
