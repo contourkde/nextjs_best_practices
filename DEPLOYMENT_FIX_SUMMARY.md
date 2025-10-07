@@ -59,10 +59,20 @@ The build completed successfully, but the deployment step failed because Railway
 
 ### Why This Works
 
+**Server Path Fix:**
+
 - **Railpack** (Railway's default builder) deploys the build output as-is
 - The Next.js standalone build creates a self-contained server at `.next/standalone/server.js`
 - The start command now points to the correct location
 - No file copying or complex build steps needed
+
+**HOSTNAME Binding Fix:**
+
+- Next.js standalone server reads the `HOSTNAME` environment variable
+- Without it, the server binds to the container hostname (e.g., `515c2b9cf4c9:8080`)
+- Setting `HOSTNAME=0.0.0.0` makes the server listen on **all network interfaces**
+- This allows Railway's health check system to reach the server
+- Required for containerized deployments (Docker, Kubernetes, Railway, etc.)
 
 ## Verification
 
@@ -75,9 +85,9 @@ npm run build
 # Verify server.js exists
 ls -la .next/standalone/server.js
 
-# Test the server
+# Test the server with HOSTNAME set
 cd .next/standalone
-PORT=3000 node server.js
+HOSTNAME=0.0.0.0 PORT=3000 node server.js
 
 # Test health endpoint (in another terminal)
 curl http://localhost:3000/api/health
