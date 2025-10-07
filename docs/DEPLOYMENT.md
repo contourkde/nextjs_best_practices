@@ -88,7 +88,7 @@ The template includes `railway.json` configured for optimal Railway deployment:
   "deploy": {
     "startCommand": "node .next/standalone/server.js",
     "healthcheckPath": "/api/health",
-    "healthcheckTimeout": 100,
+    "healthcheckTimeout": 300,
     "restartPolicyType": "ON_FAILURE",
     "restartPolicyMaxRetries": 10
   }
@@ -115,7 +115,7 @@ The template includes `railway.json` configured for optimal Railway deployment:
 - **Health Check**: `/api/health`
   - Railway pings this endpoint to verify the service is running
   - Returns 200 for healthy, 503 for unhealthy
-  - Configured timeout: 100 seconds
+  - Configured timeout: 300 seconds
 
 - **Restart Policy**: `ON_FAILURE` with 10 max retries
   - Automatically restarts the service if it crashes
