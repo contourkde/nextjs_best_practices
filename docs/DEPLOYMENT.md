@@ -86,7 +86,7 @@ The template includes `railway.json` configured for optimal Railway deployment:
     "buildCommand": "npm run build"
   },
   "deploy": {
-    "startCommand": "node .next/standalone/server.js",
+    "startCommand": "HOSTNAME=0.0.0.0 node .next/standalone/server.js",
     "healthcheckPath": "/api/health",
     "healthcheckTimeout": 300,
     "restartPolicyType": "ON_FAILURE",
@@ -107,8 +107,9 @@ The template includes `railway.json` configured for optimal Railway deployment:
   - Generates optimized static and server files
   - Creates standalone output for Railway
 
-- **Start Command**: `node .next/standalone/server.js`
+- **Start Command**: `HOSTNAME=0.0.0.0 node .next/standalone/server.js`
   - Uses Next.js standalone output (configured in `next.config.js`)
+  - `HOSTNAME=0.0.0.0` ensures the server binds to all network interfaces (required for Railway health checks)
   - More efficient than `npm start`
   - Smaller deployment size
 

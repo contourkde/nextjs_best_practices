@@ -31,13 +31,13 @@ The build completed successfully, but the deployment step failed because Railway
 
 ### Changes Made
 
-1. **Updated `railway.json`** - Fixed the start command path:
+1. **Updated `railway.json`** - Fixed the start command path and added HOSTNAME binding:
 
    ```diff
    {
      "deploy": {
    -   "startCommand": "node server.js",
-   +   "startCommand": "node .next/standalone/server.js",
+   +   "startCommand": "HOSTNAME=0.0.0.0 node .next/standalone/server.js",
        "healthcheckPath": "/api/health",
        "healthcheckTimeout": 300,
        "restartPolicyType": "ON_FAILURE",
@@ -45,6 +45,10 @@ The build completed successfully, but the deployment step failed because Railway
      }
    }
    ```
+
+   **Two critical fixes:**
+   - ✅ Updated path from `server.js` to `.next/standalone/server.js`
+   - ✅ Added `HOSTNAME=0.0.0.0` to ensure server binds to all network interfaces (required for Railway health checks)
 
 2. **Removed `nixpacks.toml`** - No longer needed with Railpack
    - Railpack is the modern, recommended builder

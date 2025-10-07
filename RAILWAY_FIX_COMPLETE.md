@@ -41,10 +41,15 @@ Require stack:
 ```json
 {
   "deploy": {
-    "startCommand": "node .next/standalone/server.js"
+    "startCommand": "HOSTNAME=0.0.0.0 node .next/standalone/server.js"
   }
 }
 ```
+
+**Key Changes:**
+
+- ✅ Updated path from `server.js` to `.next/standalone/server.js`
+- ✅ Added `HOSTNAME=0.0.0.0` to ensure server binds to all network interfaces (required for Railway health checks)
 
 ### 2. Removed Deprecated Files
 
